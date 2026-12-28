@@ -2,12 +2,9 @@ import React, { useEffect } from 'react';
 import {
   X,
   PhoneCall,
-  Ambulance,
   MapPin,
   Clock,
-  FlaskConical,
-  HeartHandshake,
-  CheckCircle2,
+  Check,
   Home,
 } from 'lucide-react';
 import {
@@ -34,36 +31,30 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111A22]/60 backdrop-blur-[2px] animate-fade-in"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-white rounded-3xl shadow-elevated border border-slate-200"
+        className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-white rounded-xl shadow-elevated border border-hairline"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Emergency Mode */}
         {mode === 'emergency' && (
           <div>
-            <div className="bg-gradient-to-r from-red-700 to-red-600 text-white px-6 py-5 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
-                  <Ambulance className="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-extrabold">
-                    24/7 Emergency &amp; Trauma Care
-                  </h2>
-                  <p className="text-xs text-red-100">
-                    Rapid ACLS Ambulance Dispatch • Bengaluru
-                  </p>
-                </div>
+            <div className="bg-red-700 text-white px-6 py-4 flex items-center justify-between">
+              <div>
+                <h2 className="font-serif text-xl font-semibold">
+                  24/7 Emergency &amp; Trauma Care
+                </h2>
+                <p className="text-xs text-red-100 mt-0.5">
+                  Rapid ACLS Ambulance Dispatch • Bengaluru
+                </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-xl hover:bg-white/15 transition-colors"
+                className="p-2 rounded-lg hover:bg-white/15 transition-colors"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -71,51 +62,50 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
             </div>
 
             <div className="p-6 space-y-5">
-              <div className="rounded-2xl bg-red-50 border border-red-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-xl bg-red-50 border border-red-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-red-700">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-red-700">
                     Emergency Toll-Free Helpline
                   </div>
-                  <div className="text-3xl font-extrabold text-red-700 mt-0.5">
+                  <div className="font-serif text-3xl font-bold text-red-700 mt-0.5 tabular-nums">
                     {HOSPITAL_INFO.emergencyNumber}
                   </div>
-                  <div className="text-xs text-slate-600 mt-1">
+                  <div className="text-xs text-ink-muted mt-1">
                     Average ambulance dispatch under 10 minutes across East &amp; South
                     Bengaluru.
                   </div>
                 </div>
-                <a
-                  href={`tel:${HOSPITAL_INFO.emergencyNumber}`}
-                  onClick={(e) => {
-                    e.preventDefault();
+                <button
+                  type="button"
+                  onClick={() =>
                     onActionToast(
                       'Emergency Desk Connected',
                       `Demo: Dialing 24/7 Emergency Helpline ${HOSPITAL_INFO.emergencyNumber}.`
-                    );
-                  }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition-colors shrink-0"
+                    )
+                  }
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold text-sm transition-colors shrink-0"
                 >
                   <PhoneCall className="w-4 h-4" />
                   <span>Call 1066 Now</span>
-                </a>
+                </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                  <div className="font-bold text-navy-900 flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-tealcare-700" />
+                <div className="p-4 rounded-lg bg-porcelain border border-hairline">
+                  <div className="font-semibold text-ink flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-clinical-700" />
                     Code Stroke &amp; Cardiac Ready
                   </div>
-                  <p className="text-xs text-slate-600 mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     Dedicated Cath Lab &amp; Neuro-ICU teams on standby 24 hours a day.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                  <div className="font-bold text-navy-900 flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-tealcare-700" />
+                <div className="p-4 rounded-lg bg-porcelain border border-hairline">
+                  <div className="font-semibold text-ink flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-clinical-700" />
                     Emergency Entrance
                   </div>
-                  <p className="text-xs text-slate-600 mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     Gate 1 (Trauma Bay), {HOSPITAL_INFO.address}
                   </p>
                 </div>
@@ -124,47 +114,41 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
           </div>
         )}
 
-        {/* Lab Test Mode */}
         {mode === 'lab' && (
           <div>
-            <div className="sticky top-0 z-10 bg-white px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-tealcare-50 text-tealcare-700 flex items-center justify-center">
-                  <FlaskConical className="w-5 h-5" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-extrabold text-navy-900">
-                    NABL Diagnostics &amp; Lab Tests
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Home sample collection available from 6:30 AM across Bengaluru
-                  </p>
-                </div>
+            <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-hairline flex items-center justify-between">
+              <div>
+                <h2 className="font-serif text-xl font-semibold text-ink">
+                  NABL Diagnostics &amp; Lab Tests
+                </h2>
+                <p className="text-xs text-ink-subtle mt-0.5">
+                  Home sample collection available from 6:30 AM across Bengaluru
+                </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                className="p-2 rounded-lg text-ink-subtle hover:text-ink hover:bg-sand"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-3">
+            <div className="p-6 divide-y divide-hairline">
               {LAB_TESTS.map((test) => (
                 <div
                   key={test.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-white hover:border-tealcare-300 transition-all"
+                  className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div>
-                    <div className="font-bold text-navy-900 text-sm">
+                    <div className="font-semibold text-ink text-sm">
                       {test.name}
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 mt-1">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-ink-subtle mt-1">
                       <span>Report: {test.tat}</span>
                       {test.homeCollection && (
-                        <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                        <span className="inline-flex items-center gap-1 text-clinical-700 font-medium">
                           <Home className="w-3.5 h-3.5" />
                           Home Collection
                         </span>
@@ -172,7 +156,7 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
                     </div>
                   </div>
                   <div className="flex items-center justify-between sm:justify-end gap-3">
-                    <span className="text-base font-extrabold text-navy-900">
+                    <span className="text-sm font-semibold text-ink tabular-nums">
                       {test.price}
                     </span>
                     <button
@@ -180,11 +164,11 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
                       onClick={() => {
                         onActionToast(
                           'Lab Test Requested',
-                          `${test.name} (${test.price}) added! Our phlebotomy team will call to confirm your pickup time.`
+                          `${test.name} (${test.price}) requested! Our phlebotomy desk will confirm your pickup slot.`
                         );
                         onClose();
                       }}
-                      className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-navy-900 hover:bg-tealcare-700 transition-colors"
+                      className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
                     >
                       Book Test
                     </button>
@@ -195,27 +179,21 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
           </div>
         )}
 
-        {/* Health Packages Mode */}
         {mode === 'packages' && (
           <div>
-            <div className="sticky top-0 z-10 bg-white px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <HeartHandshake className="w-5 h-5" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-extrabold text-navy-900">
-                    Preventive Health Packages
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Comprehensive screenings with same-day physician consultation
-                  </p>
-                </div>
+            <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-hairline flex items-center justify-between">
+              <div>
+                <h2 className="font-serif text-xl font-semibold text-ink">
+                  Preventive Health Packages
+                </h2>
+                <p className="text-xs text-ink-subtle mt-0.5">
+                  Comprehensive screenings with same-day physician review
+                </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                className="p-2 rounded-lg text-ink-subtle hover:text-ink hover:bg-sand"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -226,22 +204,22 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
               {HEALTH_PACKAGES.map((pkg) => (
                 <div
                   key={pkg.id}
-                  className="rounded-2xl border border-slate-200 p-5 hover:border-tealcare-400 transition-all bg-white shadow-sm"
+                  className="rounded-xl border border-hairline p-5 bg-porcelain"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-tealcare-700 bg-tealcare-50 px-2.5 py-0.5 rounded-full">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-clinical-700">
                         {pkg.badge} • {pkg.testsCount}
                       </span>
-                      <h3 className="text-base font-extrabold text-navy-900 mt-1.5">
+                      <h3 className="font-serif text-lg font-semibold text-ink mt-0.5">
                         {pkg.name}
                       </h3>
                     </div>
-                    <div className="text-right">
-                      <div className="text-xl font-extrabold text-navy-900">
+                    <div className="text-right tabular-nums">
+                      <div className="text-lg font-bold text-ink">
                         {pkg.price}
                       </div>
-                      <div className="text-xs text-slate-400 line-through">
+                      <div className="text-xs text-ink-subtle line-through">
                         {pkg.originalPrice}
                       </div>
                     </div>
@@ -251,15 +229,15 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
                     {pkg.includes.map((item) => (
                       <div
                         key={item}
-                        className="flex items-center gap-2 text-xs text-slate-600"
+                        className="flex items-center gap-2 text-xs text-ink-muted"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-clinical-700 shrink-0" />
                         <span>{item}</span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex justify-end">
+                  <div className="mt-4 pt-3 border-t border-hairline flex justify-end">
                     <button
                       type="button"
                       onClick={() => {
@@ -269,9 +247,9 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
                         );
                         onClose();
                       }}
-                      className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-navy-900 to-tealcare-700 hover:from-navy-800 hover:to-tealcare-600 transition-all"
+                      className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
                     >
-                      Book This Package
+                      Book Package
                     </button>
                   </div>
                 </div>

@@ -6,8 +6,6 @@ import {
   Building2,
   Video,
   Trash2,
-  ClipboardList,
-  CalendarPlus,
 } from 'lucide-react';
 
 export default function AppointmentsModal({
@@ -34,56 +32,45 @@ export default function AppointmentsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-end bg-navy-950/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-end bg-[#111A22]/60 backdrop-blur-[2px] animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-label="My Appointments"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg h-full bg-white shadow-elevated flex flex-col animate-slide-in-right"
+        className="relative w-full max-w-md h-full bg-white shadow-elevated border-l border-hairline flex flex-col animate-slide-in-right"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-tealcare-50 text-tealcare-700 flex items-center justify-center">
-              <ClipboardList className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-lg font-extrabold text-navy-900">
-                My Appointments
-              </h2>
-              <p className="text-xs text-slate-500">
-                {appointments.length}{' '}
-                {appointments.length === 1 ? 'booked visit' : 'booked visits'} saved
-                locally
-              </p>
-            </div>
+        <div className="flex items-center justify-between px-6 py-5 border-b border-hairline">
+          <div>
+            <h2 className="font-serif text-xl font-semibold text-ink">
+              My Appointments
+            </h2>
+            <p className="text-xs text-ink-subtle mt-0.5 tabular-nums">
+              {appointments.length}{' '}
+              {appointments.length === 1 ? 'confirmed visit' : 'confirmed visits'}
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            className="p-2 rounded-lg text-ink-subtle hover:text-ink hover:bg-sand transition-colors"
             aria-label="Close appointments drawer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* List */}
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {appointments.length === 0 ? (
-            <div className="text-center py-14 px-4">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
-                <Calendar className="w-7 h-7" />
-              </div>
-              <h3 className="text-base font-bold text-navy-900">
-                No Appointments Yet
-              </h3>
-              <p className="text-sm text-slate-500 mt-1 max-w-xs mx-auto">
-                Book an in-person or video consultation with our specialists and your
-                confirmed receipt will appear here.
+            <div className="text-center py-12 px-4">
+              <p className="font-serif text-lg font-semibold text-ink">
+                No upcoming visits
+              </p>
+              <p className="text-sm text-ink-muted mt-1">
+                Book an in-person or video consultation and your confirmed receipt
+                will appear here.
               </p>
               <button
                 type="button"
@@ -91,32 +78,30 @@ export default function AppointmentsModal({
                   onClose();
                   onBookNew();
                 }}
-                className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-navy-900 hover:bg-tealcare-700 transition-colors"
+                className="mt-5 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
               >
-                <CalendarPlus className="w-4 h-4" />
-                <span>Book Consultation</span>
+                Book Consultation
               </button>
             </div>
           ) : (
             appointments.map((apt) => (
               <div
                 key={apt.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3"
+                className="rounded-xl border border-hairline bg-porcelain p-4 space-y-3"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="inline-block font-mono text-xs font-extrabold text-navy-900 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-ink bg-white border border-hairline px-2 py-0.5 rounded tabular-nums">
                       {apt.id}
                     </span>
-                    <span className="ml-2 inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-semibold text-clinical-700 bg-clinical-50 border border-clinical-200 px-2 py-0.5 rounded">
                       {apt.status}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => onCancelAppointment(apt.id)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 hover:bg-red-50 px-2 py-1 rounded-lg transition-colors"
-                    title="Cancel appointment"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-red-700 hover:underline"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Cancel</span>
@@ -124,34 +109,32 @@ export default function AppointmentsModal({
                 </div>
 
                 <div>
-                  <div className="text-base font-extrabold text-navy-900">
+                  <div className="font-serif text-base font-semibold text-ink">
                     {apt.doctorName}
                   </div>
-                  <div className="text-xs font-semibold text-tealcare-700">
+                  <div className="text-xs font-medium text-clinical-700 tabular-nums">
                     {apt.departmentName} • ₹{apt.fee}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-2 border-t border-slate-200/80">
-                  <div className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-sky-600" />
-                    <span className="font-semibold text-navy-900">{apt.date}</span>
+                <div className="grid grid-cols-2 gap-2 text-xs text-ink-muted pt-2.5 border-t border-hairline">
+                  <div className="flex items-center gap-1.5 tabular-nums">
+                    <Calendar className="w-3.5 h-3.5 text-ink-subtle" />
+                    <span className="font-medium text-ink">{apt.date}</span>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-sky-600" />
-                    <span className="font-semibold text-navy-900">
-                      {apt.timeSlot}
-                    </span>
+                  <div className="flex items-center gap-1.5 tabular-nums">
+                    <Clock className="w-3.5 h-3.5 text-ink-subtle" />
+                    <span className="font-medium text-ink">{apt.timeSlot}</span>
                   </div>
                   <div className="flex items-center gap-1.5 col-span-2">
                     {apt.consultType === 'Video Consultation' ? (
-                      <Video className="w-3.5 h-3.5 text-tealcare-700" />
+                      <Video className="w-3.5 h-3.5 text-ink-subtle" />
                     ) : (
-                      <Building2 className="w-3.5 h-3.5 text-tealcare-700" />
+                      <Building2 className="w-3.5 h-3.5 text-ink-subtle" />
                     )}
                     <span>
-                      {apt.consultType} • Patient:{' '}
-                      <strong className="text-navy-900">{apt.patientName}</strong>
+                      {apt.consultType} •{' '}
+                      <strong className="text-ink">{apt.patientName}</strong>
                     </span>
                   </div>
                 </div>
@@ -160,19 +143,17 @@ export default function AppointmentsModal({
           )}
         </div>
 
-        {/* Footer */}
         {appointments.length > 0 && (
-          <div className="p-4 border-t border-slate-100 bg-slate-50">
+          <div className="p-4 border-t border-hairline bg-porcelain">
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onBookNew();
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-navy-900 to-tealcare-700 hover:from-navy-800 hover:to-tealcare-600 shadow-sm transition-all"
+              className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
             >
-              <CalendarPlus className="w-4 h-4" />
-              <span>Book Another Appointment</span>
+              Book Another Appointment
             </button>
           </div>
         )}

@@ -58,7 +58,6 @@ export default function BookingForm({
   const [submitting, setSubmitting] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState(null);
 
-  // Sync if parent pre-fills department/doctor
   useEffect(() => {
     if (initialDepartmentId) {
       setDepartmentId(initialDepartmentId);
@@ -100,7 +99,7 @@ export default function BookingForm({
       nextErrors.phone = 'Enter a valid 10-digit mobile number.';
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = 'Enter a valid email address for receipt delivery.';
+      nextErrors.email = 'Enter a valid email address.';
     }
     if (!date) {
       nextErrors.date = 'Please choose an appointment date.';
@@ -140,7 +139,7 @@ export default function BookingForm({
       setSubmitting(false);
       setConfirmedBooking(booking);
       onAppointmentCreated(booking);
-    }, 450);
+    }, 400);
   };
 
   const handleReset = () => {
@@ -152,75 +151,72 @@ export default function BookingForm({
     setErrors({});
   };
 
-  // Confirmation Receipt Card
   if (confirmedBooking) {
     return (
-      <div className="animate-fade-in bg-white rounded-2xl border border-emerald-200 p-6 sm:p-8 shadow-soft">
-        <div className="flex flex-col items-center text-center">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 ring-8 ring-emerald-50/60">
-            <CheckCircle2 className="w-9 h-9" />
+      <div className="animate-fade-in bg-porcelain rounded-xl border border-clinical-200 p-6 sm:p-7">
+        <div className="flex items-start gap-3.5 pb-5 border-b border-hairline">
+          <CheckCircle2 className="w-7 h-7 text-clinical-700 shrink-0 mt-0.5" />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-clinical-700">
+              Appointment Confirmed
+            </p>
+            <h3 className="font-serif text-2xl font-semibold text-ink mt-0.5">
+              Your consultation slot is reserved
+            </h3>
+            <p className="text-sm text-ink-muted mt-1">
+              Please keep your reference ID handy at the reception desk or when
+              joining your video call.
+            </p>
           </div>
-          <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
-            Appointment Confirmed
-          </span>
-          <h3 className="text-2xl font-extrabold text-navy-900 mt-3">
-            We’re Ready to Care for You
-          </h3>
-          <p className="text-sm text-slate-600 mt-1 max-w-md">
-            Your consultation slot has been reserved and saved to your browser. A
-            confirmation summary has been generated below.
-          </p>
         </div>
 
-        {/* Receipt Summary Box */}
-        <div className="mt-6 rounded-2xl bg-slate-50 border border-slate-200/80 p-5 space-y-3.5 text-sm">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200">
-            <span className="text-slate-500 font-medium">Booking Reference ID</span>
-            <span className="font-mono font-extrabold text-base text-navy-900 bg-white px-3 py-1 rounded-lg border border-slate-200">
+        <div className="mt-5 bg-white rounded-lg border border-hairline p-5 space-y-3.5 text-sm">
+          <div className="flex items-center justify-between pb-3 border-b border-hairline">
+            <span className="text-ink-subtle font-medium">Booking Reference ID</span>
+            <span className="font-mono font-bold text-ink bg-sand px-3 py-1 rounded border border-hairline tabular-nums">
               {confirmedBooking.id}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <div className="text-xs text-slate-400 font-medium">Patient</div>
-              <div className="font-bold text-navy-900">
+              <div className="text-xs text-ink-subtle">Patient</div>
+              <div className="font-semibold text-ink">
                 {confirmedBooking.patientName}
               </div>
-              <div className="text-xs text-slate-500">{confirmedBooking.phone}</div>
+              <div className="text-xs text-ink-muted tabular-nums">
+                {confirmedBooking.phone}
+              </div>
             </div>
             <div>
-              <div className="text-xs text-slate-400 font-medium">Specialist</div>
-              <div className="font-bold text-navy-900">
+              <div className="text-xs text-ink-subtle">Specialist</div>
+              <div className="font-semibold text-ink">
                 {confirmedBooking.doctorName}
               </div>
-              <div className="text-xs text-tealcare-700 font-semibold">
+              <div className="text-xs text-clinical-700 font-medium">
                 {confirmedBooking.departmentName}
               </div>
             </div>
             <div>
-              <div className="text-xs text-slate-400 font-medium">Date &amp; Slot</div>
-              <div className="font-bold text-navy-900">
+              <div className="text-xs text-ink-subtle">Date &amp; Time</div>
+              <div className="font-semibold text-ink tabular-nums">
                 {confirmedBooking.date} • {confirmedBooking.timeSlot}
               </div>
             </div>
             <div>
-              <div className="text-xs text-slate-400 font-medium">
-                Consultation Mode
-              </div>
-              <div className="font-bold text-navy-900">
+              <div className="text-xs text-ink-subtle">Consultation Mode</div>
+              <div className="font-semibold text-ink tabular-nums">
                 {confirmedBooking.consultType} (₹{confirmedBooking.fee})
               </div>
             </div>
           </div>
         </div>
 
-        {/* Action Buttons */}
         <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
           <button
             type="button"
             onClick={onViewAppointments}
-            className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-navy-900 to-tealcare-700 hover:from-navy-800 hover:to-tealcare-600 shadow-sm transition-all"
+            className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
           >
             <ClipboardList className="w-4 h-4" />
             <span>View My Appointments</span>
@@ -228,7 +224,7 @@ export default function BookingForm({
           <button
             type="button"
             onClick={handleReset}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-navy-900 bg-slate-100 hover:bg-slate-200 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-ink bg-white border border-hairline hover:bg-sand transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Book Another</span>
@@ -242,20 +238,20 @@ export default function BookingForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={compact ? 'space-y-4' : 'space-y-6'}
+      className={compact ? 'space-y-4' : 'space-y-5'}
     >
-      {/* Row 1: Department & Doctor */}
+      {/* Department & Doctor */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-            1. Select Department
+          <label className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">
+            1. Department
           </label>
           <div className="relative">
-            <Stethoscope className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Stethoscope className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
               value={departmentId}
               onChange={(e) => handleDepartmentChange(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-tealcare-600"
+              className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-porcelain border border-hairline text-sm font-medium text-ink focus:outline-none focus:bg-white focus:border-clinical-700"
             >
               {SPECIALTIES.map((spec) => (
                 <option key={spec.id} value={spec.id}>
@@ -267,13 +263,13 @@ export default function BookingForm({
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-            2. Select Specialist Doctor
+          <label className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">
+            2. Specialist Doctor
           </label>
           <select
             value={doctorId}
             onChange={(e) => setDoctorId(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-tealcare-600"
+            className="w-full px-3 py-2.5 rounded-lg bg-porcelain border border-hairline text-sm font-medium text-ink focus:outline-none focus:bg-white focus:border-clinical-700"
           >
             {doctorsInDept.map((doc) => (
               <option key={doc.id} value={doc.id}>
@@ -284,13 +280,13 @@ export default function BookingForm({
         </div>
       </div>
 
-      {/* Row 2: Consultation Type + Date */}
+      {/* Mode & Date */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-            3. Consultation Type
+          <span className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">
+            3. Consultation Mode
           </span>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-2">
             {[
               { value: 'In-Person Visit', short: 'In-Person', icon: Building2 },
               { value: 'Video Consultation', short: 'Video Call', icon: Video },
@@ -301,10 +297,10 @@ export default function BookingForm({
                   key={value}
                   type="button"
                   onClick={() => setConsultType(value)}
-                  className={`flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap ${
+                  className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-navy-900 text-white border-navy-900 shadow-sm'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-tealcare-400 hover:bg-white'
+                      ? 'bg-clinical-700 text-white border-clinical-700'
+                      : 'bg-porcelain text-ink-muted border-hairline hover:bg-white hover:text-ink'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -316,11 +312,11 @@ export default function BookingForm({
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">
             4. Preferred Date
           </label>
           <div className="relative">
-            <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Calendar className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="date"
               min={getTodayISO()}
@@ -329,23 +325,23 @@ export default function BookingForm({
                 setDate(e.target.value);
                 setErrors((prev) => ({ ...prev, date: '' }));
               }}
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-tealcare-600"
+              className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-porcelain border border-hairline text-sm font-medium text-ink focus:outline-none focus:bg-white focus:border-clinical-700 tabular-nums"
             />
           </div>
           {errors.date && (
-            <p className="text-xs text-red-600 mt-1">{errors.date}</p>
+            <p className="text-xs text-red-700 mt-1">{errors.date}</p>
           )}
         </div>
       </div>
 
-      {/* Row 3: Interactive Time Slot Chips */}
+      {/* Time Slots */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-tealcare-700" />
-            Select Available Time Slot
+          <span className="text-xs font-semibold uppercase tracking-wider text-ink-subtle flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-clinical-700" />
+            Available Time Slots
           </span>
-          <span className="text-xs font-semibold text-emerald-700">
+          <span className="text-xs font-medium text-clinical-700">
             Instant Confirmation
           </span>
         </div>
@@ -360,10 +356,10 @@ export default function BookingForm({
                   setTimeSlot(slot.label);
                   setErrors((prev) => ({ ...prev, timeSlot: '' }));
                 }}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all ${
+                className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors tabular-nums ${
                   active
-                    ? 'bg-sky-500 text-white border-sky-500 shadow-sm'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-sky-400 hover:text-navy-900'
+                    ? 'bg-clinical-700 text-white border-clinical-700'
+                    : 'bg-white text-ink border-hairline hover:border-clinical-700'
                 }`}
               >
                 {slot.label}
@@ -372,41 +368,41 @@ export default function BookingForm({
           })}
         </div>
         {errors.timeSlot && (
-          <p className="text-xs text-red-600 mt-1">{errors.timeSlot}</p>
+          <p className="text-xs text-red-700 mt-1">{errors.timeSlot}</p>
         )}
       </div>
 
-      {/* Row 4: Patient Details */}
-      <div className="pt-2 border-t border-slate-100 space-y-4">
-        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          5. Patient Details
+      {/* Patient Details */}
+      <div className="pt-3 border-t border-hairline space-y-3.5">
+        <div className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+          5. Patient Information
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <div className="relative">
-              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
+              <User className="w-4 h-4 text-ink-subtle absolute left-3 top-3 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Patient Full Name *"
+                placeholder="Full Name *"
                 value={patientName}
                 onChange={(e) => {
                   setPatientName(e.target.value);
                   setErrors((prev) => ({ ...prev, patientName: '' }));
                 }}
-                className={`w-full pl-10 pr-3 py-3 rounded-xl bg-slate-50 border text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-500/30 ${
-                  errors.patientName ? 'border-red-400' : 'border-slate-200'
+                className={`w-full pl-9 pr-3 py-2.5 rounded-lg bg-porcelain border text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-white focus:border-clinical-700 ${
+                  errors.patientName ? 'border-red-500' : 'border-hairline'
                 }`}
               />
             </div>
             {errors.patientName && (
-              <p className="text-xs text-red-600 mt-1">{errors.patientName}</p>
+              <p className="text-xs text-red-700 mt-1">{errors.patientName}</p>
             )}
           </div>
 
           <div>
             <div className="relative">
-              <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
+              <Phone className="w-4 h-4 text-ink-subtle absolute left-3 top-3 pointer-events-none" />
               <input
                 type="tel"
                 placeholder="Mobile Number *"
@@ -415,19 +411,19 @@ export default function BookingForm({
                   setPhone(e.target.value);
                   setErrors((prev) => ({ ...prev, phone: '' }));
                 }}
-                className={`w-full pl-10 pr-3 py-3 rounded-xl bg-slate-50 border text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-500/30 ${
-                  errors.phone ? 'border-red-400' : 'border-slate-200'
+                className={`w-full pl-9 pr-3 py-2.5 rounded-lg bg-porcelain border text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-white focus:border-clinical-700 tabular-nums ${
+                  errors.phone ? 'border-red-500' : 'border-hairline'
                 }`}
               />
             </div>
             {errors.phone && (
-              <p className="text-xs text-red-600 mt-1">{errors.phone}</p>
+              <p className="text-xs text-red-700 mt-1">{errors.phone}</p>
             )}
           </div>
 
           <div>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
+              <Mail className="w-4 h-4 text-ink-subtle absolute left-3 top-3 pointer-events-none" />
               <input
                 type="email"
                 placeholder="Email Address *"
@@ -436,34 +432,34 @@ export default function BookingForm({
                   setEmail(e.target.value);
                   setErrors((prev) => ({ ...prev, email: '' }));
                 }}
-                className={`w-full pl-10 pr-3 py-3 rounded-xl bg-slate-50 border text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-500/30 ${
-                  errors.email ? 'border-red-400' : 'border-slate-200'
+                className={`w-full pl-9 pr-3 py-2.5 rounded-lg bg-porcelain border text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-white focus:border-clinical-700 ${
+                  errors.email ? 'border-red-500' : 'border-hairline'
                 }`}
               />
             </div>
             {errors.email && (
-              <p className="text-xs text-red-600 mt-1">{errors.email}</p>
+              <p className="text-xs text-red-700 mt-1">{errors.email}</p>
             )}
           </div>
         </div>
 
         <div className="relative">
-          <FileText className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
+          <FileText className="w-4 h-4 text-ink-subtle absolute left-3 top-3 pointer-events-none" />
           <textarea
             rows={2}
             placeholder="Brief symptoms or reason for visit (optional)"
             value={symptoms}
             onChange={(e) => setSymptoms(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-tealcare-600 resize-none"
+            className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-porcelain border border-hairline text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-white focus:border-clinical-700 resize-none"
           />
         </div>
       </div>
 
-      {/* Submit Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-        <div className="text-xs text-slate-500">
+      {/* Submit */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+        <div className="text-xs text-ink-muted tabular-nums">
           Consultation Fee:{' '}
-          <strong className="text-navy-900 text-sm">
+          <strong className="text-ink text-sm font-semibold">
             ₹{selectedDoctor?.fee ?? 1000}
           </strong>{' '}
           (Pay at hospital or online)
@@ -471,18 +467,15 @@ export default function BookingForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-navy-900 to-tealcare-700 hover:from-navy-800 hover:to-tealcare-600 shadow-elevated disabled:opacity-70 transition-all"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 disabled:opacity-70 transition-colors"
         >
           {submitting ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Confirming Slot...</span>
+              <span>Confirming...</span>
             </>
           ) : (
-            <>
-              <CheckCircle2 className="w-4 h-4" />
-              <span>Confirm Appointment</span>
-            </>
+            <span>Confirm Appointment</span>
           )}
         </button>
       </div>

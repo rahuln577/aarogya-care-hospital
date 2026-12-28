@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, CalendarCheck } from 'lucide-react';
+import { X } from 'lucide-react';
 import BookingForm from './BookingForm';
 
 export default function BookingModal({
@@ -27,45 +27,38 @@ export default function BookingModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111A22]/60 backdrop-blur-[2px] animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-elevated border border-slate-200"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-xl shadow-elevated border border-hairline"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/95 backdrop-blur-md border-b border-slate-100">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center">
-              <CalendarCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <h2
-                id="booking-modal-title"
-                className="text-lg font-extrabold text-navy-900"
-              >
-                Book a Doctor Consultation
-              </h2>
-              <p className="text-xs text-slate-500">
-                Aarogya Care Multi-Specialty Hospital • Bengaluru
-              </p>
-            </div>
+        <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white border-b border-hairline">
+          <div>
+            <h2
+              id="booking-modal-title"
+              className="font-serif text-xl font-semibold text-ink"
+            >
+              Book a Consultation
+            </h2>
+            <p className="text-xs text-ink-subtle mt-0.5">
+              Aarogya Care Multi-Specialty Hospital • Bengaluru
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            className="p-2 rounded-lg text-ink-subtle hover:text-ink hover:bg-sand transition-colors"
             aria-label="Close booking modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Body */}
         <div className="p-6">
           <BookingForm
             initialDepartmentId={initialDepartmentId}

@@ -1,14 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  PhoneCall,
-  Mail,
-  MapPin,
-  Clock,
-  Send,
-  ShieldCheck,
-  ArrowRight,
-} from 'lucide-react';
+import { PhoneCall, Mail, MapPin, Clock, ArrowRight } from 'lucide-react';
 import { HOSPITAL_INFO, SPECIALTIES } from '../data/hospitalData';
 
 export default function Footer({ onSubscribe }) {
@@ -24,51 +16,52 @@ export default function Footer({ onSubscribe }) {
     setEmail('');
     onSubscribe(
       true,
-      `Subscribed ${trimmed} to Aarogya Care’s monthly health & wellness newsletter.`
+      `Subscribed ${trimmed} to Aarogya Care’s monthly health bulletin.`
     );
   };
 
   return (
-    <footer className="bg-navy-950 text-slate-300 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          {/* Column 1: Brand & Newsletter */}
+    <footer className="bg-[#111A22] text-slate-300 border-t border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+          {/* Column 1: Brand & Health Bulletin */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" className="flex items-center gap-3 w-fit">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-tealcare-500 to-sky-500 flex items-center justify-center shadow-sm">
+              <div className="w-9 h-9 rounded-lg bg-clinical-700 flex items-center justify-center">
                 <svg
-                  viewBox="0 0 32 32"
+                  viewBox="0 0 24 24"
                   fill="none"
-                  className="w-6 h-6 text-white"
+                  className="w-5 h-5 text-white"
                   aria-hidden="true"
                 >
-                  <rect x="13" y="5" width="6" height="22" rx="2" fill="currentColor" />
-                  <rect x="5" y="13" width="22" height="6" rx="2" fill="currentColor" />
+                  <path
+                    d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4z"
+                    fill="currentColor"
+                  />
                 </svg>
               </div>
-              <div>
-                <div className="text-xl font-extrabold text-white tracking-tight leading-none">
-                  Aarogya<span className="text-sky-400">Care</span>
+              <div className="leading-tight">
+                <div className="font-serif text-xl font-semibold text-white">
+                  Aarogya Care
                 </div>
-                <div className="text-xs text-slate-400 mt-0.5">
-                  {HOSPITAL_INFO.tagline}
+                <div className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                  Multi-Specialty Hospital
                 </div>
               </div>
             </Link>
 
             <p className="text-sm text-slate-400 leading-relaxed">
               A 450-bed NABH &amp; JCI accredited quaternary care hospital in
-              Bengaluru uniting clinical excellence with warm, patient-first
-              healing.
+              Bengaluru delivering evidence-based medicine with transparent,
+              patient-first care since 2001.
             </p>
 
-            {/* Newsletter Signup */}
-            <form onSubmit={handleSubmit} className="space-y-2.5 pt-1">
+            <form onSubmit={handleSubmit} className="space-y-2 pt-1">
               <label
                 htmlFor="newsletter-email"
-                className="block text-xs font-bold uppercase tracking-wider text-white"
+                className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
               >
-                Health Tips &amp; Hospital Updates
+                Monthly Health Bulletin
               </label>
               <div className="flex gap-2">
                 <input
@@ -76,24 +69,23 @@ export default function Footer({ onSubscribe }) {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400 focus:bg-white/15"
+                  placeholder="you@example.com"
+                  className="flex-1 min-w-0 px-3.5 py-2.5 rounded-lg bg-[#1A2632] border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-clinical-600"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-bold text-sm transition-colors shrink-0"
+                  className="px-4 py-2.5 rounded-lg bg-clinical-700 hover:bg-clinical-600 text-white font-semibold text-sm transition-colors shrink-0"
                 >
-                  <Send className="w-4 h-4" />
-                  <span className="hidden sm:inline">Join</span>
+                  Subscribe
                 </button>
               </div>
             </form>
           </div>
 
-          {/* Column 2: Quick Links */}
+          {/* Column 2: Patient Navigation */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-              Quick Links
+            <h3 className="font-sans-heading text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Patient Care
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
@@ -107,68 +99,68 @@ export default function Footer({ onSubscribe }) {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="inline-flex items-center gap-1.5 text-slate-400 hover:text-sky-300 transition-colors"
+                    className="text-slate-300 hover:text-white transition-colors"
                   >
-                    <ArrowRight className="w-3.5 h-3.5 opacity-60" />
-                    <span>{link.label}</span>
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 3: Centers of Excellence */}
+          {/* Column 3: Institutes */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-              Specialties
+            <h3 className="font-sans-heading text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Clinical Institutes
             </h3>
             <ul className="space-y-2.5 text-sm">
               {SPECIALTIES.map((spec) => (
                 <li key={spec.id}>
                   <Link
                     to={`/specialties?dept=${spec.id}`}
-                    className="text-slate-400 hover:text-sky-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
                   >
-                    {spec.fullTitle}
+                    <span>{spec.fullTitle}</span>
+                    <ArrowRight className="w-3 h-3 opacity-40" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 4: Contact & Hours */}
+          {/* Column 4: Campus & Hours */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-              Contact &amp; Location
+            <h3 className="font-sans-heading text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Bengaluru Campus
             </h3>
 
-            <div className="rounded-2xl bg-red-600/20 border border-red-500/40 p-3.5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-red-300">
-                24/7 Emergency Helpline
+            <div className="rounded-lg bg-red-950/60 border border-red-900/80 p-3.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-red-300">
+                24/7 Trauma &amp; Emergency
               </div>
-              <div className="text-xl font-extrabold text-white mt-0.5 flex items-center gap-2">
+              <div className="text-xl font-bold text-white mt-0.5 flex items-center gap-2 tabular-nums">
                 <PhoneCall className="w-4 h-4 text-red-400" />
                 <span>{HOSPITAL_INFO.emergencyNumber}</span>
               </div>
             </div>
 
-            <div className="space-y-3 text-sm text-slate-300">
+            <div className="space-y-2.5 text-sm text-slate-300">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
                 <span>{HOSPITAL_INFO.address}</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <PhoneCall className="w-4 h-4 text-sky-400 shrink-0" />
+              <div className="flex items-center gap-2.5 tabular-nums">
+                <PhoneCall className="w-4 h-4 text-slate-400 shrink-0" />
                 <span>{HOSPITAL_INFO.appointmentDesk}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-sky-400 shrink-0" />
+                <Mail className="w-4 h-4 text-slate-400 shrink-0" />
                 <span>{HOSPITAL_INFO.email}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-sky-400 shrink-0 mt-1" />
+                <Clock className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
                 <div className="text-xs space-y-0.5 text-slate-400">
-                  <div className="text-slate-200 font-semibold">
+                  <div className="text-slate-200 font-medium">
                     Emergency: {HOSPITAL_INFO.hours.emergency}
                   </div>
                   <div>{HOSPITAL_INFO.hours.opd}</div>
@@ -179,21 +171,17 @@ export default function Footer({ onSubscribe }) {
           </div>
         </div>
 
-        {/* Bottom Copyright Row */}
+        {/* Bottom Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>
-              © 2026 {HOSPITAL_INFO.fullName}. All rights reserved. (Demo Frontend
-              Portal)
-            </span>
+          <div>
+            © 2026 {HOSPITAL_INFO.fullName}. NABH &amp; JCI Accredited.
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6">
             <Link to="/about" className="hover:text-white transition-colors">
               Accreditations
             </Link>
             <Link to="/contact" className="hover:text-white transition-colors">
-              Patient Support
+              Patient Rights
             </Link>
             <Link to="/appointments" className="hover:text-white transition-colors">
               Appointments

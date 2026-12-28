@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { TESTIMONIALS } from '../data/hospitalData';
 
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const featured = TESTIMONIALS[activeIndex];
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1));
@@ -14,132 +15,122 @@ export default function TestimonialsSection() {
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section className="py-16 sm:py-20 bg-white border-t border-hairline">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div className="max-w-2xl">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-tealcare-700 bg-tealcare-50 px-3 py-1 rounded-full">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clinical-700">
               Patient Stories
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mt-3">
-              Real Recovery Stories, Real Trust
-            </h2>
-            <p className="text-slate-600 mt-3 text-base">
-              Hear from patients and families who experienced compassionate clinical
-              care at Aarogya Care.
             </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight mt-1.5">
+              In the words of our patients
+            </h2>
           </div>
 
-          {/* Carousel Controls */}
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handlePrev}
-              className="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-navy-900 text-navy-900 flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-lg border border-hairline bg-white hover:bg-sand text-ink flex items-center justify-center transition-colors"
               aria-label="Previous testimonial"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={handleNext}
-              className="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-navy-900 text-navy-900 flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-lg border border-hairline bg-white hover:bg-sand text-ink flex items-center justify-center transition-colors"
               aria-label="Next testimonial"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Highlighted Featured Story on Mobile/Tablet + Full 4-Card Grid on Desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {TESTIMONIALS.map((item, idx) => {
-            const isHighlighted = idx === activeIndex;
-            return (
-              <article
-                key={item.id}
-                onClick={() => setActiveIndex(idx)}
-                className={`cursor-pointer rounded-2xl p-6 border transition-all duration-300 flex flex-col justify-between ${
-                  isHighlighted
-                    ? 'bg-navy-900 text-white border-navy-900 shadow-elevated lg:-translate-y-1'
-                    : 'bg-slate-50/70 hover:bg-white text-slate-800 border-slate-200/80 hover:border-tealcare-300 shadow-soft'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="flex items-center gap-0.5">
-                      {Array.from({ length: item.rating }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="w-4 h-4 fill-amber-400 text-amber-400"
-                        />
-                      ))}
-                    </div>
-                    <Quote
-                      className={`w-6 h-6 ${
-                        isHighlighted ? 'text-sky-400/50' : 'text-slate-300'
-                      }`}
-                    />
-                  </div>
+        {/* Editorial Featured Quote + Selector List */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Featured Editorial Pull-Quote */}
+          <div className="lg:col-span-7 bg-porcelain border border-hairline rounded-xl p-7 sm:p-10">
+            <div className="flex items-center justify-between gap-3 mb-5">
+              <span className="text-xs font-semibold uppercase tracking-wider text-clinical-700">
+                {featured.treatment}
+              </span>
+              <div className="flex items-center gap-0.5">
+                {Array.from({ length: featured.rating }).map((_, i) => (
+                  <Star
+                    key={i}
+                    className="w-4 h-4 fill-amber-500 text-amber-500"
+                  />
+                ))}
+              </div>
+            </div>
 
-                  <span
-                    className={`inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mb-3 ${
-                      isHighlighted
-                        ? 'bg-white/15 text-sky-200'
-                        : 'bg-tealcare-50 text-tealcare-800'
-                    }`}
-                  >
-                    {item.treatment}
-                  </span>
+            <blockquote className="font-serif text-xl sm:text-2xl text-ink leading-relaxed font-normal">
+              &ldquo;{featured.quote}&rdquo;
+            </blockquote>
 
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      isHighlighted ? 'text-slate-100' : 'text-slate-600'
-                    }`}
-                  >
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
+            <div className="mt-7 pt-5 border-t border-hairline flex items-center gap-3.5">
+              <img
+                src={featured.avatar}
+                alt={featured.patientName}
+                className="w-12 h-12 rounded-full object-cover border border-hairline shrink-0"
+                loading="lazy"
+              />
+              <div>
+                <div className="text-sm font-semibold text-ink">
+                  {featured.patientName}
                 </div>
+                <div className="text-xs text-ink-subtle">
+                  {featured.city} • Treated by{' '}
+                  <span className="text-clinical-700 font-medium">
+                    {featured.doctor}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                <div
-                  className={`mt-6 pt-4 border-t flex items-center gap-3 ${
-                    isHighlighted ? 'border-white/15' : 'border-slate-200/80'
+          {/* Right List of All Stories */}
+          <div className="lg:col-span-5 divide-y divide-hairline border-y border-hairline">
+            {TESTIMONIALS.map((item, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={`w-full text-left py-4 px-4 transition-colors flex items-start gap-3 ${
+                    active ? 'bg-sand' : 'hover:bg-porcelain'
                   }`}
                 >
                   <img
                     src={item.avatar}
                     alt={item.patientName}
-                    className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm shrink-0"
+                    className="w-10 h-10 rounded-full object-cover border border-hairline shrink-0 mt-0.5"
                     loading="lazy"
                   />
-                  <div className="min-w-0">
-                    <div
-                      className={`text-sm font-bold truncate ${
-                        isHighlighted ? 'text-white' : 'text-navy-900'
-                      }`}
-                    >
-                      {item.patientName}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-sm font-semibold truncate ${
+                          active ? 'text-clinical-700' : 'text-ink'
+                        }`}
+                      >
+                        {item.patientName}
+                      </span>
+                      <span className="text-[11px] text-ink-subtle shrink-0">
+                        {item.date}
+                      </span>
                     </div>
-                    <div
-                      className={`text-xs truncate ${
-                        isHighlighted ? 'text-slate-300' : 'text-slate-500'
-                      }`}
-                    >
-                      {item.city}
-                    </div>
-                    <div
-                      className={`text-[11px] font-semibold mt-0.5 truncate ${
-                        isHighlighted ? 'text-sky-300' : 'text-tealcare-700'
-                      }`}
-                    >
-                      Treated by {item.doctor}
+                    <div className="text-xs text-ink-muted mt-0.5">
+                      {item.treatment}
                     </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

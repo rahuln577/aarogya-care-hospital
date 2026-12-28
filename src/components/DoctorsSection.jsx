@@ -4,7 +4,6 @@ import {
   Star,
   BriefcaseMedical,
   Languages,
-  CalendarCheck,
   Clock,
   X,
 } from 'lucide-react';
@@ -27,93 +26,90 @@ export default function DoctorsSection({
       doc.name.toLowerCase().includes(q) ||
       doc.specialty.toLowerCase().includes(q) ||
       doc.role.toLowerCase().includes(q) ||
-      doc.qualifications.toLowerCase().includes(q);
+      doc.qualifications.toLowerCase().includes(q) ||
+      doc.highlights.toLowerCase().includes(q);
     return matchesSpecialty && matchesQuery;
   });
 
   return (
-    <section id="doctors" className="py-16 sm:py-24 bg-[#F8FAFC]">
+    <section className="py-12 sm:py-16 bg-porcelain">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-tealcare-700 bg-tealcare-50 px-3 py-1 rounded-full">
-              Our Medical Team
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mt-3">
-              Meet Our World-Class Specialists
-            </h2>
-            <p className="text-slate-600 mt-3 text-base">
-              Filter by department or search by name to book an in-person or video
-              consultation directly with our senior consultants.
-            </p>
+        {/* Search & Filter Toolbar */}
+        <div className="bg-white border border-hairline rounded-xl p-4 sm:p-5 mb-8 space-y-4 shadow-card">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="relative flex-1 max-w-md">
+              <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search by doctor name, specialty, or procedure..."
+                className="w-full pl-10 pr-9 py-2.5 rounded-lg bg-porcelain border border-hairline text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-white focus:border-clinical-700"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-ink-subtle hover:text-ink"
+                  aria-label="Clear search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+
+            <div className="text-xs text-ink-subtle tabular-nums">
+              Showing{' '}
+              <strong className="text-ink font-semibold">
+                {filteredDoctors.length}
+              </strong>{' '}
+              of {DOCTORS.length} specialists
+            </div>
           </div>
 
-          {/* Search Input */}
-          <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search doctor, specialty, degree..."
-              className="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-tealcare-600 shadow-sm transition-all"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => onSearchChange('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-lg"
-                aria-label="Clear search"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+          {/* Specialty Filter Tabs */}
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-hairline">
+            <button
+              type="button"
+              onClick={() => onSelectSpecialty('all')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                selectedSpecialty === 'all'
+                  ? 'bg-clinical-700 text-white border-clinical-700'
+                  : 'bg-white text-ink-muted border-hairline hover:border-ink/40 hover:text-ink'
+              }`}
+            >
+              All Specialties ({DOCTORS.length})
+            </button>
+            {SPECIALTIES.map((spec) => {
+              const count = DOCTORS.filter((d) => d.specialtyId === spec.id).length;
+              const active = selectedSpecialty === spec.id;
+              return (
+                <button
+                  key={spec.id}
+                  type="button"
+                  onClick={() => onSelectSpecialty(spec.id)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                    active
+                      ? 'bg-clinical-700 text-white border-clinical-700'
+                      : 'bg-white text-ink-muted border-hairline hover:border-ink/40 hover:text-ink'
+                  }`}
+                >
+                  {spec.name} ({count})
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Specialty Filter Chips */}
-        <div className="flex flex-wrap items-center gap-2 mb-8">
-          <button
-            type="button"
-            onClick={() => onSelectSpecialty('all')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-              selectedSpecialty === 'all'
-                ? 'bg-navy-900 text-white shadow-sm'
-                : 'bg-white text-slate-600 border border-slate-200 hover:border-tealcare-400 hover:text-navy-900'
-            }`}
-          >
-            All Specialties ({DOCTORS.length})
-          </button>
-          {SPECIALTIES.map((spec) => {
-            const count = DOCTORS.filter((d) => d.specialtyId === spec.id).length;
-            const active = selectedSpecialty === spec.id;
-            return (
-              <button
-                key={spec.id}
-                type="button"
-                onClick={() => onSelectSpecialty(spec.id)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                  active
-                    ? 'bg-navy-900 text-white shadow-sm'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-tealcare-400 hover:text-navy-900'
-                }`}
-              >
-                {spec.name} ({count})
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Doctors Grid */}
+        {/* Results */}
         {filteredDoctors.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center shadow-soft">
-            <p className="text-lg font-bold text-navy-900">
-              No doctors matched your filter
+          <div className="bg-white rounded-xl border border-hairline p-12 text-center">
+            <p className="font-serif text-xl font-semibold text-ink">
+              No specialists matched your search
             </p>
-            <p className="text-sm text-slate-500 mt-1">
-              Try clearing your search or selecting &ldquo;All Specialties&rdquo;.
+            <p className="text-sm text-ink-muted mt-1.5">
+              Try clearing your search term or viewing all specialties.
             </p>
             <button
               type="button"
@@ -121,7 +117,7 @@ export default function DoctorsSection({
                 onSelectSpecialty('all');
                 onSearchChange('');
               }}
-              className="mt-4 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-navy-900 hover:bg-navy-800 transition-colors"
+              className="mt-4 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
             >
               Reset Filters
             </button>
@@ -131,76 +127,68 @@ export default function DoctorsSection({
             {filteredDoctors.map((doc) => (
               <article
                 key={doc.id}
-                className="group bg-white rounded-2xl border border-slate-200/80 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
+                className="bg-white rounded-xl border border-hairline shadow-card hover:shadow-soft transition-shadow flex flex-col overflow-hidden"
               >
-                {/* Photo */}
-                <div className="relative h-56 bg-slate-100 overflow-hidden">
+                <div className="h-56 bg-sand overflow-hidden">
                   <img
                     src={doc.image}
                     alt={doc.name}
                     className={`w-full h-full object-cover ${
                       doc.imagePosition || 'object-top'
-                    } group-hover:scale-105 transition-transform duration-500`}
+                    }`}
                     loading="lazy"
                   />
-                  <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg text-xs font-bold text-navy-900 shadow-sm">
-                    {doc.specialty}
-                  </div>
-                  <div className="absolute top-3 right-3 bg-navy-900/90 backdrop-blur-sm text-white px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1 shadow-sm">
-                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    <span>{doc.rating.toFixed(1)}</span>
-                  </div>
                 </div>
 
-                {/* Details */}
                 <div className="p-5 flex-1 flex flex-col">
-                  <h3 className="text-base font-extrabold text-navy-900 leading-snug">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-clinical-700">
+                      {doc.specialty}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-ink tabular-nums">
+                      <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                      {doc.rating.toFixed(1)}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-lg font-semibold text-ink mt-1.5 leading-snug">
                     {doc.name}
                   </h3>
-                  <p className="text-xs font-semibold text-tealcare-700 mt-0.5">
+                  <p className="text-xs font-medium text-ink-muted mt-0.5">
                     {doc.role}
                   </p>
-                  <p className="text-xs text-slate-500 mt-2 line-clamp-2">
+                  <p className="text-xs text-ink-subtle mt-2 line-clamp-2">
                     {doc.qualifications}
                   </p>
 
-                  <div className="mt-4 space-y-2 text-xs text-slate-600">
+                  <div className="mt-4 space-y-1.5 text-xs text-ink-muted">
                     <div className="flex items-center gap-2">
-                      <BriefcaseMedical className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-                      <span>
-                        <strong className="text-navy-900">{doc.experience}+ Years</strong>{' '}
-                        Experience
-                      </span>
+                      <BriefcaseMedical className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
+                      <span>{doc.experience}+ years experience</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Languages className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                      <Languages className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
                       <span className="truncate">{doc.languages.join(', ')}</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span className="text-emerald-700 font-semibold">
-                        Next: {doc.nextAvailable}
-                      </span>
+                    <div className="flex items-center gap-2 text-clinical-700 font-medium">
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                      <span>Next: {doc.nextAvailable}</span>
                     </div>
                   </div>
 
-                  {/* Footer CTA */}
-                  <div className="mt-auto pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div className="mt-auto pt-4 mt-4 border-t border-hairline flex items-center justify-between gap-2">
                     <div>
-                      <div className="text-[11px] text-slate-400 font-medium">
-                        Consultation
-                      </div>
-                      <div className="text-sm font-extrabold text-navy-900">
+                      <div className="text-[11px] text-ink-subtle">OPD Fee</div>
+                      <div className="text-sm font-semibold text-ink tabular-nums">
                         ₹{doc.fee}
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => onBookDoctor(doc)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-white bg-navy-900 hover:bg-tealcare-700 transition-colors shadow-sm"
+                      className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
                     >
-                      <CalendarCheck className="w-3.5 h-3.5" />
-                      <span>Book Consultation</span>
+                      Book Consultation
                     </button>
                   </div>
                 </div>

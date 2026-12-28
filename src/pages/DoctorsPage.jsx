@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Stethoscope } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 import DoctorsSection from '../components/DoctorsSection';
 
 export default function DoctorsPage({ onBookDoctor }) {
@@ -8,14 +8,14 @@ export default function DoctorsPage({ onBookDoctor }) {
   const [selectedSpecialty, setSelectedSpecialty] = useState(
     searchParams.get('specialty') || 'all'
   );
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const searchInputRef = useRef(null);
 
   useEffect(() => {
     const paramSpecialty = searchParams.get('specialty');
-    if (paramSpecialty) {
-      setSelectedSpecialty(paramSpecialty);
-    }
+    const paramQuery = searchParams.get('q');
+    if (paramSpecialty) setSelectedSpecialty(paramSpecialty);
+    if (paramQuery !== null) setSearchQuery(paramQuery);
     if (searchParams.get('focus') === 'search') {
       setTimeout(() => searchInputRef.current?.focus(), 150);
     }
@@ -23,32 +23,22 @@ export default function DoctorsPage({ onBookDoctor }) {
 
   const handleSelectSpecialty = (specId) => {
     setSelectedSpecialty(specId);
+    const next = new URLSearchParams(searchParams);
     if (specId === 'all') {
-      searchParams.delete('specialty');
-      setSearchParams(searchParams, { replace: true });
+      next.delete('specialty');
     } else {
-      setSearchParams({ specialty: specId }, { replace: true });
+      next.set('specialty', specId);
     }
+    setSearchParams(next, { replace: true });
   };
 
   return (
     <div className="animate-fade-in">
-      {/* Page Banner */}
-      <div className="bg-gradient-to-br from-navy-950 via-navy-900 to-tealcare-800 text-white py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-300">
-            <Stethoscope className="w-4 h-4" />
-            250+ Board-Certified Consultants
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mt-2">
-            Find a Specialist Doctor
-          </h1>
-          <p className="text-slate-200 mt-3 max-w-2xl text-sm sm:text-base">
-            Filter by clinical specialty or search by name, qualification, or
-            department to book an immediate in-person or video consultation.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        breadcrumb="Doctors"
+        title="Find a Specialist Doctor"
+        subtitle="Filter by clinical department or search by name, qualification, or procedure to book an in-person or video consultation."
+      />
 
       <DoctorsSection
         selectedSpecialty={selectedSpecialty}
