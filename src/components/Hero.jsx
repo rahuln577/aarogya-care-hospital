@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   CalendarCheck,
   ArrowRight,
@@ -59,13 +60,13 @@ export default function Hero({ onOpenBooking }) {
                 <span>Book an Appointment</span>
               </button>
 
-              <a
-                href="#specialties"
+              <Link
+                to="/specialties"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-navy-900 bg-white border border-slate-200 hover:border-tealcare-400 hover:bg-tealcare-50/40 shadow-sm transition-all"
               >
                 <span>Explore Specialties</span>
                 <ArrowRight className="w-4 h-4 text-tealcare-700" />
-              </a>
+              </Link>
             </div>
 
             {/* Trust Highlights */}

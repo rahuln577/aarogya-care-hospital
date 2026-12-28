@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   HeartPulse,
   Bone,
@@ -22,8 +22,23 @@ const ICON_MAP = {
   Cpu,
 };
 
-export default function SpecialtiesSection({ onBookDepartment, onViewDoctor }) {
-  const [selectedId, setSelectedId] = useState(SPECIALTIES[0].id);
+export default function SpecialtiesSection({
+  onBookDepartment,
+  onViewDoctor,
+  initialSpecialtyId,
+}) {
+  const [selectedId, setSelectedId] = useState(
+    initialSpecialtyId || SPECIALTIES[0].id
+  );
+
+  useEffect(() => {
+    if (
+      initialSpecialtyId &&
+      SPECIALTIES.some((s) => s.id === initialSpecialtyId)
+    ) {
+      setSelectedId(initialSpecialtyId);
+    }
+  }, [initialSpecialtyId]);
   const activeSpecialty =
     SPECIALTIES.find((s) => s.id === selectedId) || SPECIALTIES[0];
   const ActiveIcon = ICON_MAP[activeSpecialty.icon] || HeartPulse;

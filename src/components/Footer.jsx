@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   PhoneCall,
   Mail,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 import { HOSPITAL_INFO, SPECIALTIES } from '../data/hospitalData';
 
-export default function Footer({ onSubscribe, onSelectSpecialty }) {
+export default function Footer({ onSubscribe }) {
   const [email, setEmail] = useState('');
 
   const handleSubmit = (e) => {
@@ -28,12 +29,12 @@ export default function Footer({ onSubscribe, onSelectSpecialty }) {
   };
 
   return (
-    <footer id="contact" className="bg-navy-950 text-slate-300 pt-16 pb-8">
+    <footer className="bg-navy-950 text-slate-300 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Column 1: Brand & Newsletter */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-3 w-fit">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-tealcare-500 to-sky-500 flex items-center justify-center shadow-sm">
                 <svg
                   viewBox="0 0 32 32"
@@ -53,7 +54,7 @@ export default function Footer({ onSubscribe, onSelectSpecialty }) {
                   {HOSPITAL_INFO.tagline}
                 </div>
               </div>
-            </div>
+            </Link>
 
             <p className="text-sm text-slate-400 leading-relaxed">
               A 450-bed NABH &amp; JCI accredited quaternary care hospital in
@@ -96,21 +97,21 @@ export default function Footer({ onSubscribe, onSelectSpecialty }) {
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: 'Home', href: '#home' },
-                { label: 'Centers of Excellence', href: '#specialties' },
-                { label: 'Find a Doctor', href: '#doctors' },
-                { label: 'Clinical Impact', href: '#achievements' },
-                { label: 'Technology', href: '#technology' },
-                { label: 'Book Appointment', href: '#booking' },
+                { label: 'Home', to: '/' },
+                { label: 'Centers of Excellence', to: '/specialties' },
+                { label: 'Find a Doctor', to: '/doctors' },
+                { label: 'Book Appointment', to: '/appointments' },
+                { label: 'About & Technology', to: '/about' },
+                { label: 'Contact & Emergency', to: '/contact' },
               ].map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
                     className="inline-flex items-center gap-1.5 text-slate-400 hover:text-sky-300 transition-colors"
                   >
                     <ArrowRight className="w-3.5 h-3.5 opacity-60" />
                     <span>{link.label}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -124,13 +125,12 @@ export default function Footer({ onSubscribe, onSelectSpecialty }) {
             <ul className="space-y-2.5 text-sm">
               {SPECIALTIES.map((spec) => (
                 <li key={spec.id}>
-                  <a
-                    href="#doctors"
-                    onClick={() => onSelectSpecialty(spec.id)}
+                  <Link
+                    to={`/specialties?dept=${spec.id}`}
                     className="text-slate-400 hover:text-sky-300 transition-colors"
                   >
                     {spec.fullTitle}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -189,15 +189,15 @@ export default function Footer({ onSubscribe, onSelectSpecialty }) {
             </span>
           </div>
           <div className="flex items-center gap-5">
-            <a href="#home" className="hover:text-white transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#home" className="hover:text-white transition-colors">
-              Patient Rights
-            </a>
-            <a href="#booking" className="hover:text-white transition-colors">
-              Feedback
-            </a>
+            <Link to="/about" className="hover:text-white transition-colors">
+              Accreditations
+            </Link>
+            <Link to="/contact" className="hover:text-white transition-colors">
+              Patient Support
+            </Link>
+            <Link to="/appointments" className="hover:text-white transition-colors">
+              Appointments
+            </Link>
           </div>
         </div>
       </div>

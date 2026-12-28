@@ -1,23 +1,29 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import QuickActionBar from './components/QuickActionBar';
-import AchievementsSection from './components/AchievementsSection';
-import SpecialtiesSection from './components/SpecialtiesSection';
-import DoctorsSection from './components/DoctorsSection';
-import BookingSection from './components/BookingSection';
-import TechnologySection from './components/TechnologySection';
-import TestimonialsSection from './components/TestimonialsSection';
 import Footer from './components/Footer';
 import BookingModal from './components/BookingModal';
 import AppointmentsModal from './components/AppointmentsModal';
 import QuickServiceModal from './components/QuickServiceModal';
 import ToastContainer from './components/Toast';
+import HomePage from './pages/HomePage';
+import SpecialtiesPage from './pages/SpecialtiesPage';
+import DoctorsPage from './pages/DoctorsPage';
+import AppointmentsPage from './pages/AppointmentsPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
 
 const STORAGE_KEY = 'aarogya_care_appointments_v1';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
-  // Appointments persisted in localStorage
   const [appointments, setAppointments] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -31,25 +37,17 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
     } catch {
-      // Ignore storage quota errors in restricted modes
+      // Ignore storage errors
     }
   }, [appointments]);
 
-  // Doctors filter state
-  const [selectedSpecialty, setSelectedSpecialty] = useState('all');
-  const [doctorSearch, setDoctorSearch] = useState('');
-  const doctorSearchRef = useRef(null);
-
-  // Modals state
   const [bookingModal, setBookingModal] = useState({
     open: false,
     departmentId: '',
     doctorId: '',
   });
   const [appointmentsOpen, setAppointmentsOpen] = useState(false);
-  const [quickServiceMode, setQuickServiceMode] = useState(null); // 'emergency' | 'lab' | 'packages' | null
-
-  // Toast notification state
+  const [quickServiceMode, setQuickServiceMode] = useState(null);
   const [toasts, setToasts] = useState([]);
 
   const addToast = useCallback((title, message, type = 'success') => {
@@ -94,24 +92,6 @@ export default function App() {
     );
   };
 
-  const handleFindDoctor = () => {
-    const el = document.getElementById('doctors');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-    setTimeout(() => {
-      doctorSearchRef.current?.focus();
-    }, 450);
-  };
-
-  const handleViewSpecialtyDoctors = (specialtyId) => {
-    setSelectedSpecialty(specialtyId);
-    const el = document.getElementById('doctors');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const handleNewsletterSubscribe = (success, message) => {
     addToast(
       success ? 'Newsletter Subscribed' : 'Invalid Email',
@@ -122,6 +102,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800">
+      <ScrollToTop />
+
       <Navbar
         onOpenBooking={() => handleOpenBooking()}
         onOpenAppointments={() => setAppointmentsOpen(true)}
@@ -130,48 +112,59 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <Hero onOpenBooking={() => handleOpenBooking()} />
-
-        <QuickActionBar
-          onFindDoctor={handleFindDoctor}
-          onOpenLabModal={() => setQuickServiceMode('lab')}
-          onOpenEmergency={() => setQuickServiceMode('emergency')}
-          onOpenPackagesModal={() => setQuickServiceMode('packages')}
-        />
-
-        <AchievementsSection />
-
-        <SpecialtiesSection
-          onBookDepartment={(deptId, docId) => handleOpenBooking(deptId, docId)}
-          onViewDoctor={handleViewSpecialtyDoctors}
-        />
-
-        <DoctorsSection
-          selectedSpecialty={selectedSpecialty}
-          onSelectSpecialty={setSelectedSpecialty}
-          searchQuery={doctorSearch}
-          onSearchChange={setDoctorSearch}
-          searchInputRef={doctorSearchRef}
-          onBookDoctor={handleBookDoctor}
-        />
-
-        <BookingSection
-          onAppointmentCreated={handleAppointmentCreated}
-          onViewAppointments={() => setAppointmentsOpen(true)}
-          appointmentCount={appointments.length}
-        />
-
-        <TechnologySection onOpenBooking={() => handleOpenBooking()} />
-
-        <TestimonialsSection />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                onOpenBooking={() => handleOpenBooking()}
+                onBookDoctor={handleBookDoctor}
+                onOpenLabModal={() => setQuickServiceMode('lab')}
+                onOpenEmergency={() => setQuickServiceMode('emergency')}
+                onOpenPackagesModal={() => setQuickServiceMode('packages')}
+              />
+            }
+          />
+          <Route
+            path="/specialties"
+            element={
+              <SpecialtiesPage
+                onBookDepartment={(deptId, docId) =>
+                  handleOpenBooking(deptId, docId)
+                }
+              />
+            }
+          />
+          <Route
+            path="/doctors"
+            element={<DoctorsPage onBookDoctor={handleBookDoctor} />}
+          />
+          <Route
+            path="/appointments"
+            element={
+              <AppointmentsPage
+                appointments={appointments}
+                onAppointmentCreated={handleAppointmentCreated}
+                onCancelAppointment={handleCancelAppointment}
+                onViewAppointments={() => setAppointmentsOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/about"
+            element={<AboutPage onOpenBooking={() => handleOpenBooking()} />}
+          />
+          <Route
+            path="/contact"
+            element={<ContactPage onShowToast={addToast} />}
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
-      <Footer
-        onSubscribe={handleNewsletterSubscribe}
-        onSelectSpecialty={setSelectedSpecialty}
-      />
+      <Footer onSubscribe={handleNewsletterSubscribe} />
 
-      {/* Interactive Modals */}
+      {/* Shared Modals */}
       <BookingModal
         isOpen={bookingModal.open}
         onClose={handleCloseBooking}
