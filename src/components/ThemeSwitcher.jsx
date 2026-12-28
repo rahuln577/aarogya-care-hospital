@@ -21,7 +21,7 @@ export default function ThemeSwitcher({
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40">
+    <div className="fixed bottom-5 left-5 z-40">
       {open ? (
         <div className="animate-fade-in w-80 max-w-[calc(100vw-2.5rem)] bg-white border border-hairline rounded-xl shadow-elevated overflow-hidden">
           <div className="px-4 py-3 bg-sand border-b border-hairline flex items-center justify-between">
