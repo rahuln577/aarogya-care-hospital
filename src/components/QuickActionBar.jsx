@@ -6,6 +6,7 @@ import {
   HeartHandshake,
   ArrowRight,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function QuickActionBar({
   onFindDoctor,
@@ -13,32 +14,34 @@ export default function QuickActionBar({
   onOpenEmergency,
   onOpenPackagesModal,
 }) {
+  const { t } = useLanguage();
+
   const actions = [
     {
       id: 'find-doctor',
-      title: 'Find a Doctor',
-      subtitle: '250+ senior consultants across 15 institutes',
+      title: t.quickActions.findDoctorTitle,
+      subtitle: t.quickActions.findDoctorSub,
       icon: Stethoscope,
       onClick: onFindDoctor,
     },
     {
       id: 'lab-test',
-      title: 'Book Lab Tests',
-      subtitle: 'NABL diagnostics with home sample collection',
+      title: t.quickActions.labTestTitle,
+      subtitle: t.quickActions.labTestSub,
       icon: FlaskConical,
       onClick: onOpenLabModal,
     },
     {
       id: 'health-packages',
-      title: 'Health Checkups',
-      subtitle: 'Preventive master & cardiac packages',
+      title: t.quickActions.packagesTitle,
+      subtitle: t.quickActions.packagesSub,
       icon: HeartHandshake,
       onClick: onOpenPackagesModal,
     },
     {
       id: 'emergency',
-      title: '24/7 Emergency — 1066',
-      subtitle: 'Level-1 trauma & rapid ACLS ambulance',
+      title: t.quickActions.emergencyTitle,
+      subtitle: t.quickActions.emergencySub,
       icon: Ambulance,
       isEmergency: true,
       onClick: onOpenEmergency,

@@ -14,7 +14,7 @@ import {
   Loader2,
   Stethoscope,
 } from 'lucide-react';
-import { SPECIALTIES, DOCTORS, TIME_SLOTS } from '../data/hospitalData';
+import { useLanguage } from '../context/LanguageContext';
 
 function getTodayISO() {
   const now = new Date();
@@ -36,20 +36,25 @@ export default function BookingForm({
   onViewAppointments,
   compact = false,
 }) {
-  const defaultDept = initialDepartmentId || SPECIALTIES[0].id;
+  const { t, data } = useLanguage();
+  const specialties = data.specialties;
+  const doctors = data.doctors;
+  const timeSlots = data.timeSlots;
+
+  const defaultDept = initialDepartmentId || specialties[0].id;
   const [departmentId, setDepartmentId] = useState(defaultDept);
 
-  const doctorsInDept = DOCTORS.filter((d) => d.specialtyId === departmentId);
+  const doctorsInDept = doctors.filter((d) => d.specialtyId === departmentId);
 
   const [doctorId, setDoctorId] = useState(() => {
     if (initialDoctorId) return initialDoctorId;
-    const first = DOCTORS.find((d) => d.specialtyId === defaultDept);
-    return first ? first.id : DOCTORS[0].id;
+    const first = doctors.find((d) => d.specialtyId === defaultDept);
+    return first ? first.id : doctors[0].id;
   });
 
-  const [consultType, setConsultType] = useState('In-Person Visit');
+  const [consultMode, setConsultMode] = useState('in-person');
   const [date, setDate] = useState(getTodayISO());
-  const [timeSlot, setTimeSlot] = useState(TIME_SLOTS[1].label);
+  const [timeSlot, setTimeSlot] = useState(timeSlots[1].label);
   const [patientName, setPatientName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -61,7 +66,7 @@ export default function BookingForm({
   useEffect(() => {
     if (initialDepartmentId) {
       setDepartmentId(initialDepartmentId);
-      const matchingDocs = DOCTORS.filter(
+      const matchingDocs = doctors.filter(
         (d) => d.specialtyId === initialDepartmentId
       );
       if (
@@ -74,38 +79,38 @@ export default function BookingForm({
       }
       setConfirmedBooking(null);
     }
-  }, [initialDepartmentId, initialDoctorId]);
+  }, [initialDepartmentId, initialDoctorId, doctors]);
 
   const handleDepartmentChange = (newDeptId) => {
     setDepartmentId(newDeptId);
-    const matching = DOCTORS.filter((d) => d.specialtyId === newDeptId);
+    const matching = doctors.filter((d) => d.specialtyId === newDeptId);
     if (matching.length > 0) {
       setDoctorId(matching[0].id);
     }
   };
 
   const selectedDoctor =
-    DOCTORS.find((d) => d.id === doctorId) || doctorsInDept[0] || DOCTORS[0];
+    doctors.find((d) => d.id === doctorId) || doctorsInDept[0] || doctors[0];
   const selectedSpecialty =
-    SPECIALTIES.find((s) => s.id === departmentId) || SPECIALTIES[0];
+    specialties.find((s) => s.id === departmentId) || specialties[0];
 
   const validate = () => {
     const nextErrors = {};
     if (!patientName.trim() || patientName.trim().length < 2) {
-      nextErrors.patientName = 'Please enter the patient’s full name.';
+      nextErrors.patientName = t.booking.errName;
     }
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 10) {
-      nextErrors.phone = 'Enter a valid 10-digit mobile number.';
+      nextErrors.phone = t.booking.errPhone;
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = 'Enter a valid email address.';
+      nextErrors.email = t.booking.errEmail;
     }
     if (!date) {
-      nextErrors.date = 'Please choose an appointment date.';
+      nextErrors.date = t.booking.errDate;
     }
     if (!timeSlot) {
-      nextErrors.timeSlot = 'Please select a time slot.';
+      nextErrors.timeSlot = t.booking.errSlot;
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -125,14 +130,18 @@ export default function BookingForm({
         doctorName: selectedDoctor.name,
         doctorRole: selectedDoctor.role,
         fee: selectedDoctor.fee,
-        consultType,
+        consultType:
+          consultMode === 'video'
+            ? t.booking.videoFull
+            : t.booking.inPersonFull,
+        consultMode,
         date,
         timeSlot,
         patientName: patientName.trim(),
         phone: phone.trim(),
         email: email.trim(),
         symptoms: symptoms.trim() || 'General consultation',
-        status: 'Confirmed',
+        status: t.booking.statusConfirmed,
         createdAt: new Date().toISOString(),
       };
 
@@ -158,21 +167,22 @@ export default function BookingForm({
           <CheckCircle2 className="w-7 h-7 text-clinical-700 shrink-0 mt-0.5" />
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-clinical-700">
-              Appointment Confirmed
+              {t.booking.confirmedBadge}
             </p>
             <h3 className="font-serif text-2xl font-semibold text-ink mt-0.5">
-              Your consultation slot is reserved
+              {t.booking.confirmedTitle}
             </h3>
             <p className="text-sm text-ink-muted mt-1">
-              Please keep your reference ID handy at the reception desk or when
-              joining your video call.
+              {t.booking.confirmedSub}
             </p>
           </div>
         </div>
 
         <div className="mt-5 bg-white rounded-lg border border-hairline p-5 space-y-3.5 text-sm">
           <div className="flex items-center justify-between pb-3 border-b border-hairline">
-            <span className="text-ink-subtle font-medium">Booking Reference ID</span>
+            <span className="text-ink-subtle font-medium">
+              {t.booking.bookingRefId}
+            </span>
             <span className="font-mono font-bold text-ink bg-sand px-3 py-1 rounded border border-hairline tabular-nums">
               {confirmedBooking.id}
             </span>
@@ -180,7 +190,7 @@ export default function BookingForm({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <div className="text-xs text-ink-subtle">Patient</div>
+              <div className="text-xs text-ink-subtle">{t.booking.patient}</div>
               <div className="font-semibold text-ink">
                 {confirmedBooking.patientName}
               </div>
@@ -189,7 +199,7 @@ export default function BookingForm({
               </div>
             </div>
             <div>
-              <div className="text-xs text-ink-subtle">Specialist</div>
+              <div className="text-xs text-ink-subtle">{t.booking.specialist}</div>
               <div className="font-semibold text-ink">
                 {confirmedBooking.doctorName}
               </div>
@@ -198,13 +208,13 @@ export default function BookingForm({
               </div>
             </div>
             <div>
-              <div className="text-xs text-ink-subtle">Date &amp; Time</div>
+              <div className="text-xs text-ink-subtle">{t.booking.dateTime}</div>
               <div className="font-semibold text-ink tabular-nums">
                 {confirmedBooking.date} • {confirmedBooking.timeSlot}
               </div>
             </div>
             <div>
-              <div className="text-xs text-ink-subtle">Consultation Mode</div>
+              <div className="text-xs text-ink-subtle">{t.booking.mode}</div>
               <div className="font-semibold text-ink tabular-nums">
                 {confirmedBooking.consultType} (₹{confirmedBooking.fee})
               </div>
@@ -219,7 +229,7 @@ export default function BookingForm({
             className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
           >
             <ClipboardList className="w-4 h-4" />
-            <span>View My Appointments</span>
+            <span>{t.booking.viewMyAppointments}</span>
           </button>
           <button
             type="button"
@@ -227,7 +237,7 @@ export default function BookingForm({
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-ink bg-white border border-hairline hover:bg-sand transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
-            <span>Book Another</span>
+            <span>{t.booking.bookAnother}</span>
           </button>
         </div>
       </div>
@@ -240,11 +250,10 @@ export default function BookingForm({
       noValidate
       className={compact ? 'space-y-4' : 'space-y-5'}
     >
-      {/* Department & Doctor */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">
-            1. Department
+            {t.booking.step1}
           </label>
           <div className="relative">
             <Stethoscope className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -253,7 +262,7 @@ export default function BookingForm({
               onChange={(e) => handleDepartmentChange(e.target.value)}
               className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-porcelain border border-hairline text-sm font-medium text-ink focus:outline-none focus:bg-white focus:border-clinical-700"
             >
-              {SPECIALTIES.map((spec) => (
+              {specialties.map((spec) => (
                 <option key={spec.id} value={spec.id}>
                   {spec.name} — {spec.fullTitle}
                 </option>
@@ -264,7 +273,7 @@ export default function BookingForm({
 
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">
-            2. Specialist Doctor
+            {t.booking.step2}
           </label>
           <select
             value={doctorId}
@@ -273,30 +282,29 @@ export default function BookingForm({
           >
             {doctorsInDept.map((doc) => (
               <option key={doc.id} value={doc.id}>
-                {doc.name} (₹{doc.fee} • {doc.experience} yrs)
+                {doc.name} (₹{doc.fee} • {doc.experience} {t.booking.yrsShort})
               </option>
             ))}
           </select>
         </div>
       </div>
 
-      {/* Mode & Date */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <span className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">
-            3. Consultation Mode
+            {t.booking.step3}
           </span>
           <div className="grid grid-cols-2 gap-2">
             {[
-              { value: 'In-Person Visit', short: 'In-Person', icon: Building2 },
-              { value: 'Video Consultation', short: 'Video Call', icon: Video },
+              { value: 'in-person', short: t.booking.inPerson, icon: Building2 },
+              { value: 'video', short: t.booking.videoCall, icon: Video },
             ].map(({ value, short, icon: Icon }) => {
-              const active = consultType === value;
+              const active = consultMode === value;
               return (
                 <button
                   key={value}
                   type="button"
-                  onClick={() => setConsultType(value)}
+                  onClick={() => setConsultMode(value)}
                   className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors whitespace-nowrap ${
                     active
                       ? 'bg-clinical-700 text-white border-clinical-700'
@@ -313,7 +321,7 @@ export default function BookingForm({
 
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">
-            4. Preferred Date
+            {t.booking.step4}
           </label>
           <div className="relative">
             <Calendar className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -334,19 +342,18 @@ export default function BookingForm({
         </div>
       </div>
 
-      {/* Time Slots */}
       <div>
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-ink-subtle flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-clinical-700" />
-            Available Time Slots
+            {t.booking.availableSlots}
           </span>
           <span className="text-xs font-medium text-clinical-700">
-            Instant Confirmation
+            {t.booking.instantConfirm}
           </span>
         </div>
         <div className="flex flex-wrap gap-2">
-          {TIME_SLOTS.map((slot) => {
+          {timeSlots.map((slot) => {
             const active = timeSlot === slot.label;
             return (
               <button
@@ -372,10 +379,9 @@ export default function BookingForm({
         )}
       </div>
 
-      {/* Patient Details */}
       <div className="pt-3 border-t border-hairline space-y-3.5">
         <div className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-          5. Patient Information
+          {t.booking.step5}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -384,7 +390,7 @@ export default function BookingForm({
               <User className="w-4 h-4 text-ink-subtle absolute left-3 top-3 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Full Name *"
+                placeholder={t.booking.fullNamePlaceholder}
                 value={patientName}
                 onChange={(e) => {
                   setPatientName(e.target.value);
@@ -405,7 +411,7 @@ export default function BookingForm({
               <Phone className="w-4 h-4 text-ink-subtle absolute left-3 top-3 pointer-events-none" />
               <input
                 type="tel"
-                placeholder="Mobile Number *"
+                placeholder={t.booking.mobilePlaceholder}
                 value={phone}
                 onChange={(e) => {
                   setPhone(e.target.value);
@@ -426,7 +432,7 @@ export default function BookingForm({
               <Mail className="w-4 h-4 text-ink-subtle absolute left-3 top-3 pointer-events-none" />
               <input
                 type="email"
-                placeholder="Email Address *"
+                placeholder={t.booking.emailPlaceholder}
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
@@ -447,7 +453,7 @@ export default function BookingForm({
           <FileText className="w-4 h-4 text-ink-subtle absolute left-3 top-3 pointer-events-none" />
           <textarea
             rows={2}
-            placeholder="Brief symptoms or reason for visit (optional)"
+            placeholder={t.booking.symptomsPlaceholder}
             value={symptoms}
             onChange={(e) => setSymptoms(e.target.value)}
             className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-porcelain border border-hairline text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-white focus:border-clinical-700 resize-none"
@@ -455,14 +461,13 @@ export default function BookingForm({
         </div>
       </div>
 
-      {/* Submit */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
         <div className="text-xs text-ink-muted tabular-nums">
-          Consultation Fee:{' '}
+          {t.booking.consultFee}{' '}
           <strong className="text-ink text-sm font-semibold">
             ₹{selectedDoctor?.fee ?? 1000}
           </strong>{' '}
-          (Pay at hospital or online)
+          {t.booking.payNote}
         </div>
         <button
           type="submit"
@@ -472,10 +477,10 @@ export default function BookingForm({
           {submitting ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Confirming...</span>
+              <span>{t.booking.confirming}</span>
             </>
           ) : (
-            <span>Confirm Appointment</span>
+            <span>{t.booking.confirmBtn}</span>
           )}
         </button>
       </div>

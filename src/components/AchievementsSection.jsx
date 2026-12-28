@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { ACHIEVEMENT_STATS, ACCREDITATIONS } from '../data/hospitalData';
+import { useLanguage } from '../context/LanguageContext';
 
 function AnimatedCounter({ value, suffix, decimals, start }) {
   const [display, setDisplay] = useState(0);
@@ -43,6 +43,7 @@ function AnimatedCounter({ value, suffix, decimals, start }) {
 export default function AchievementsSection() {
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
+  const { t, data } = useLanguage();
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -67,25 +68,22 @@ export default function AchievementsSection() {
       className="py-14 sm:py-18 bg-sand border-b border-hairline"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-hairline">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clinical-700">
-              Clinical Outcomes &amp; Scale
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-clinical-700">
+              {t.achievements.eyebrow}
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-1.5">
-              Measured by patient recovery, not claims.
+              {t.achievements.title}
             </h2>
           </div>
           <p className="text-sm text-ink-muted max-w-md">
-            Audited clinical benchmarks across 25 years of tertiary care in
-            Bengaluru and South India.
+            {t.achievements.subtitle}
           </p>
         </div>
 
-        {/* Clean Ledger Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-hairline border-b border-hairline">
-          {ACHIEVEMENT_STATS.map((stat) => (
+          {data.stats.map((stat) => (
             <div
               key={stat.id}
               className="py-7 md:px-6 first:md:pl-0 last:md:pr-0"
@@ -106,13 +104,9 @@ export default function AchievementsSection() {
           ))}
         </div>
 
-        {/* Accreditations Strip */}
         <div className="pt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {ACCREDITATIONS.map((acc) => (
-            <div
-              key={acc.title}
-              className="flex items-start gap-2.5 text-sm"
-            >
+          {data.accreditations.map((acc) => (
+            <div key={acc.badge} className="flex items-start gap-2.5 text-sm">
               <CheckCircle2 className="w-4 h-4 text-clinical-700 shrink-0 mt-0.5" />
               <div>
                 <div className="font-semibold text-ink">{acc.title}</div>

@@ -1,12 +1,6 @@
 import React, { useEffect } from 'react';
-import {
-  X,
-  Calendar,
-  Clock,
-  Building2,
-  Video,
-  Trash2,
-} from 'lucide-react';
+import { X, Calendar, Clock, Building2, Video, Trash2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function AppointmentsModal({
   isOpen,
@@ -15,6 +9,8 @@ export default function AppointmentsModal({
   onCancelAppointment,
   onBookNew,
 }) {
+  const { t } = useLanguage();
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
@@ -35,7 +31,7 @@ export default function AppointmentsModal({
       className="fixed inset-0 z-50 flex items-center justify-end bg-[#111A22]/60 backdrop-blur-[2px] animate-fade-in"
       role="dialog"
       aria-modal="true"
-      aria-label="My Appointments"
+      aria-label={t.appointmentsDrawer.title}
       onClick={onClose}
     >
       <div
@@ -45,11 +41,13 @@ export default function AppointmentsModal({
         <div className="flex items-center justify-between px-6 py-5 border-b border-hairline">
           <div>
             <h2 className="font-serif text-xl font-semibold text-ink">
-              My Appointments
+              {t.appointmentsDrawer.title}
             </h2>
             <p className="text-xs text-ink-subtle mt-0.5 tabular-nums">
               {appointments.length}{' '}
-              {appointments.length === 1 ? 'confirmed visit' : 'confirmed visits'}
+              {appointments.length === 1
+                ? t.appointmentsDrawer.singular
+                : t.appointmentsDrawer.plural}
             </p>
           </div>
           <button
@@ -66,11 +64,10 @@ export default function AppointmentsModal({
           {appointments.length === 0 ? (
             <div className="text-center py-12 px-4">
               <p className="font-serif text-lg font-semibold text-ink">
-                No upcoming visits
+                {t.appointmentsDrawer.emptyTitle}
               </p>
               <p className="text-sm text-ink-muted mt-1">
-                Book an in-person or video consultation and your confirmed receipt
-                will appear here.
+                {t.appointmentsDrawer.emptySub}
               </p>
               <button
                 type="button"
@@ -80,7 +77,7 @@ export default function AppointmentsModal({
                 }}
                 className="mt-5 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
               >
-                Book Consultation
+                {t.appointmentsDrawer.bookConsult}
               </button>
             </div>
           ) : (
@@ -95,7 +92,7 @@ export default function AppointmentsModal({
                       {apt.id}
                     </span>
                     <span className="text-[11px] font-semibold text-clinical-700 bg-clinical-50 border border-clinical-200 px-2 py-0.5 rounded">
-                      {apt.status}
+                      {t.booking.statusConfirmed}
                     </span>
                   </div>
                   <button
@@ -104,7 +101,7 @@ export default function AppointmentsModal({
                     className="inline-flex items-center gap-1 text-xs font-medium text-red-700 hover:underline"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
-                    <span>Cancel</span>
+                    <span>{t.booking.cancel}</span>
                   </button>
                 </div>
 
@@ -127,7 +124,8 @@ export default function AppointmentsModal({
                     <span className="font-medium text-ink">{apt.timeSlot}</span>
                   </div>
                   <div className="flex items-center gap-1.5 col-span-2">
-                    {apt.consultType === 'Video Consultation' ? (
+                    {apt.consultMode === 'video' ||
+                    apt.consultType === 'Video Consultation' ? (
                       <Video className="w-3.5 h-3.5 text-ink-subtle" />
                     ) : (
                       <Building2 className="w-3.5 h-3.5 text-ink-subtle" />
@@ -153,7 +151,7 @@ export default function AppointmentsModal({
               }}
               className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
             >
-              Book Another Appointment
+              {t.appointmentsDrawer.bookAnother}
             </button>
           </div>
         )}

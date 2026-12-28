@@ -1,35 +1,37 @@
 import React, { useState, useEffect } from 'react';
 import { Check, UserCheck, ArrowRight } from 'lucide-react';
-import { SPECIALTIES } from '../data/hospitalData';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function SpecialtiesSection({
   onBookDepartment,
   onViewDoctor,
   initialSpecialtyId,
 }) {
+  const { t, data } = useLanguage();
+  const specialties = data.specialties;
   const [selectedId, setSelectedId] = useState(
-    initialSpecialtyId || SPECIALTIES[0].id
+    initialSpecialtyId || specialties[0].id
   );
 
   useEffect(() => {
     if (
       initialSpecialtyId &&
-      SPECIALTIES.some((s) => s.id === initialSpecialtyId)
+      specialties.some((s) => s.id === initialSpecialtyId)
     ) {
       setSelectedId(initialSpecialtyId);
     }
-  }, [initialSpecialtyId]);
+  }, [initialSpecialtyId, specialties]);
 
   const activeSpecialty =
-    SPECIALTIES.find((s) => s.id === selectedId) || SPECIALTIES[0];
+    specialties.find((s) => s.id === selectedId) || specialties[0];
 
   return (
     <section className="py-12 sm:py-16 bg-porcelain">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Clean Architectural Directory List */}
+          {/* Left: Directory List */}
           <div className="lg:col-span-4 bg-white border border-hairline rounded-xl overflow-hidden divide-y divide-hairline">
-            {SPECIALTIES.map((spec) => {
+            {specialties.map((spec) => {
               const isSelected = spec.id === activeSpecialty.id;
               return (
                 <button
@@ -55,14 +57,14 @@ export default function SpecialtiesSection({
                     </div>
                   </div>
                   <span className="text-[11px] font-medium text-ink-subtle shrink-0 mt-0.5 tabular-nums">
-                    {spec.procedures.length} procedures
+                    {spec.procedures.length} {t.specialties.proceduresCount}
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Right: Editorial Clinical Detail Sheet */}
+          {/* Right: Detail Sheet */}
           <div className="lg:col-span-8">
             <div
               key={activeSpecialty.id}
@@ -79,8 +81,8 @@ export default function SpecialtiesSection({
               <div className="p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-hairline">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clinical-700">
-                      {activeSpecialty.name} Institute
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-clinical-700">
+                      {activeSpecialty.name} {t.specialties.instituteSuffix}
                     </p>
                     <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-1">
                       {activeSpecialty.fullTitle}
@@ -96,8 +98,8 @@ export default function SpecialtiesSection({
                 </p>
 
                 <div>
-                  <h3 className="font-sans-heading text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle mb-3">
-                    Key Clinical Procedures
+                  <h3 className="font-sans-heading text-xs font-semibold uppercase tracking-[0.1em] text-ink-subtle mb-3">
+                    {t.specialties.keyProcedures}
                   </h3>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {activeSpecialty.procedures.map((proc) => (
@@ -117,7 +119,7 @@ export default function SpecialtiesSection({
                     <UserCheck className="w-5 h-5 text-clinical-700 shrink-0" />
                     <div>
                       <div className="text-xs text-ink-subtle">
-                        Department Lead
+                        {t.specialties.departmentLead}
                       </div>
                       <button
                         type="button"
@@ -140,7 +142,9 @@ export default function SpecialtiesSection({
                     }
                     className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
                   >
-                    Book {activeSpecialty.name} Consultation
+                    {t.specialties.bookDeptPrefix
+                      ? `${t.specialties.bookDeptPrefix} ${activeSpecialty.name} ${t.specialties.bookDeptSuffix}`
+                      : `${activeSpecialty.name} ${t.specialties.bookDeptSuffix}`}
                   </button>
                 </div>
               </div>

@@ -20,6 +20,7 @@ import AppointmentsPage from './pages/AppointmentsPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import { VALID_THEME_IDS } from './data/themes';
+import { useLanguage } from './context/LanguageContext';
 
 const STORAGE_KEY = 'aarogya_care_appointments_v1';
 const THEME_STORAGE_KEY = 'aarogya_care_theme_v1';
@@ -34,8 +35,8 @@ function ScrollToTop() {
 
 export default function App() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { t } = useLanguage();
 
-  // Theme state synced with ?theme= query param and localStorage
   const [activeTheme, setActiveTheme] = useState(() => {
     const paramTheme = new URLSearchParams(window.location.search).get('theme');
     if (paramTheme && VALID_THEME_IDS.includes(paramTheme)) {
@@ -52,7 +53,11 @@ export default function App() {
 
   useEffect(() => {
     const paramTheme = searchParams.get('theme');
-    if (paramTheme && VALID_THEME_IDS.includes(paramTheme) && paramTheme !== activeTheme) {
+    if (
+      paramTheme &&
+      VALID_THEME_IDS.includes(paramTheme) &&
+      paramTheme !== activeTheme
+    ) {
       setActiveTheme(paramTheme);
     }
   }, [searchParams, activeTheme]);
@@ -73,7 +78,6 @@ export default function App() {
     setSearchParams(next, { replace: true });
   };
 
-  // Appointments state
   const [appointments, setAppointments] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -104,12 +108,12 @@ export default function App() {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     setToasts((prev) => [...prev, { id, title, message, type }]);
     setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
+      setToasts((prev) => prev.filter((toast) => toast.id !== id));
     }, 4500);
   }, []);
 
   const dismissToast = useCallback((id) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
   }, []);
 
   const handleOpenBooking = (departmentId = '', doctorId = '') => {
@@ -127,8 +131,8 @@ export default function App() {
   const handleAppointmentCreated = (booking) => {
     setAppointments((prev) => [booking, ...prev]);
     addToast(
-      `Booking Confirmed (${booking.id})`,
-      `${booking.doctorName} on ${booking.date} at ${booking.timeSlot}.`,
+      `${t.toasts.bookingConfirmed} (${booking.id})`,
+      `${booking.doctorName} • ${booking.date} • ${booking.timeSlot}`,
       'success'
     );
   };
@@ -136,15 +140,15 @@ export default function App() {
   const handleCancelAppointment = (bookingId) => {
     setAppointments((prev) => prev.filter((apt) => apt.id !== bookingId));
     addToast(
-      'Appointment Cancelled',
-      `Booking ${bookingId} has been removed from your schedule.`,
+      t.toasts.bookingCancelled,
+      t.toasts.bookingCancelledMsg.replace('{id}', bookingId),
       'info'
     );
   };
 
   const handleNewsletterSubscribe = (success, message) => {
     addToast(
-      success ? 'Newsletter Subscribed' : 'Invalid Email',
+      success ? t.toasts.newsletterSuccess : t.toasts.newsletterInvalid,
       message,
       success ? 'success' : 'error'
     );
@@ -214,7 +218,6 @@ export default function App() {
 
       <Footer onSubscribe={handleNewsletterSubscribe} />
 
-      {/* Shared Modals */}
       <BookingModal
         isOpen={bookingModal.open}
         onClose={handleCloseBooking}
@@ -242,7 +245,7 @@ export default function App() {
         activeTheme={activeTheme}
         onSelectTheme={handleSelectTheme}
         onCopyLink={(themeName, url) =>
-          addToast('Demo Link Copied', `${themeName}: ${url}`, 'info')
+          addToast(t.toasts.demoLinkCopied, `${themeName}: ${url}`, 'info')
         }
       />
 

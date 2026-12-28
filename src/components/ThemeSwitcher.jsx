@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Palette, X, Check, Link2 } from 'lucide-react';
-import { DESIGN_THEMES } from '../data/themes';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function ThemeSwitcher({
   activeTheme,
@@ -8,8 +8,9 @@ export default function ThemeSwitcher({
   onCopyLink,
 }) {
   const [open, setOpen] = useState(false);
-  const current =
-    DESIGN_THEMES.find((t) => t.id === activeTheme) || DESIGN_THEMES[0];
+  const { t, data } = useLanguage();
+  const themes = data.themes;
+  const current = themes.find((th) => th.id === activeTheme) || themes[0];
 
   const handleCopy = (e, themeId, themeName) => {
     e.stopPropagation();
@@ -27,10 +28,10 @@ export default function ThemeSwitcher({
           <div className="px-4 py-3 bg-sand border-b border-hairline flex items-center justify-between">
             <div>
               <div className="text-xs font-semibold uppercase tracking-wider text-clinical-700">
-                Client Demo Switcher
+                {t.switcher.header}
               </div>
               <div className="text-xs text-ink-subtle mt-0.5">
-                4 curated hospital design directions
+                {t.switcher.subheader}
               </div>
             </div>
             <button
@@ -44,7 +45,7 @@ export default function ThemeSwitcher({
           </div>
 
           <div className="p-2.5 space-y-1.5">
-            {DESIGN_THEMES.map((theme) => {
+            {themes.map((theme) => {
               const isSelected = theme.id === activeTheme;
               return (
                 <div
@@ -96,10 +97,9 @@ export default function ThemeSwitcher({
                       type="button"
                       onClick={(e) => handleCopy(e, theme.id, theme.name)}
                       className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-subtle hover:text-clinical-700 transition-colors"
-                      title={`Copy direct link to ${theme.name}`}
                     >
                       <Link2 className="w-3 h-3" />
-                      <span>Copy link</span>
+                      <span>{t.switcher.copyLink}</span>
                     </button>
                   </div>
                 </div>
@@ -115,7 +115,9 @@ export default function ThemeSwitcher({
           aria-label="Switch demo design theme"
         >
           <Palette className="w-4 h-4 text-clinical-700" />
-          <span>Design: {current.name}</span>
+          <span>
+            {t.switcher.label} {current.name}
+          </span>
           <span className="flex items-center -space-x-1 ml-0.5">
             {current.swatches.slice(0, 2).map((hex) => (
               <span

@@ -2,9 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import DoctorsSection from '../components/DoctorsSection';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function DoctorsPage({ onBookDoctor }) {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { t } = useLanguage();
   const [selectedSpecialty, setSelectedSpecialty] = useState(
     searchParams.get('specialty') || 'all'
   );
@@ -35,9 +37,9 @@ export default function DoctorsPage({ onBookDoctor }) {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        breadcrumb="Doctors"
-        title="Find a Specialist Doctor"
-        subtitle="Filter by clinical department or search by name, qualification, or procedure to book an in-person or video consultation."
+        breadcrumb={t.nav.doctors}
+        title={t.doctors.pageTitle}
+        subtitle={t.doctors.pageSubtitle}
       />
 
       <DoctorsSection

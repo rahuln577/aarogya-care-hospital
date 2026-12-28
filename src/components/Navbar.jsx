@@ -1,16 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { PhoneCall, Menu, X, ClipboardList, MapPin } from 'lucide-react';
-import { HOSPITAL_INFO } from '../data/hospitalData';
-
-const NAV_LINKS = [
-  { label: 'Home', to: '/', end: true },
-  { label: 'Specialties', to: '/specialties' },
-  { label: 'Doctors', to: '/doctors' },
-  { label: 'Appointments', to: '/appointments' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-];
+import { PhoneCall, Menu, X, ClipboardList, MapPin, Globe } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Navbar({
   onOpenBooking,
@@ -19,35 +10,81 @@ export default function Navbar({
   appointmentCount,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { lang, setLang, t, data } = useLanguage();
+
+  const navLinks = [
+    { label: t.nav.home, to: '/', end: true },
+    { label: t.nav.specialties, to: '/specialties' },
+    { label: t.nav.doctors, to: '/doctors' },
+    { label: t.nav.appointments, to: '/appointments' },
+    { label: t.nav.about, to: '/about' },
+    { label: t.nav.contact, to: '/contact' },
+  ];
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white border-b border-hairline">
-      {/* Institutional Utility Bar */}
+      {/* Institutional Utility Bar with Language Selector */}
       <div className="bg-sand border-b border-hairline text-xs text-ink-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 min-h-[36px] flex items-center justify-between gap-3">
           <div className="flex items-center gap-4 truncate">
             <span className="inline-flex items-center gap-1.5 truncate">
               <MapPin className="w-3.5 h-3.5 text-clinical-700 shrink-0" />
-              <span className="truncate">Outer Ring Road, Bellandur, Bengaluru</span>
+              <span className="truncate">{t.brand.locationShort}</span>
             </span>
-            <span className="hidden md:inline text-hairline">|</span>
-            <span className="hidden md:inline">
-              OPD: Mon–Sat, 8:00 AM – 8:00 PM
-            </span>
+            <span className="hidden lg:inline text-hairline">|</span>
+            <span className="hidden lg:inline truncate">{t.brand.opdShort}</span>
           </div>
 
-          <div className="flex items-center gap-4 shrink-0">
-            <span className="hidden sm:inline tabular-nums">
-              Desk: <strong className="text-ink font-semibold">{HOSPITAL_INFO.appointmentDesk}</strong>
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <span className="hidden md:inline tabular-nums">
+              {t.brand.desk}{' '}
+              <strong className="text-ink font-semibold">
+                {data.hospitalInfo.appointmentDesk}
+              </strong>
             </span>
+
             <button
               type="button"
               onClick={onOpenEmergency}
               className="inline-flex items-center gap-1.5 text-red-700 hover:text-red-800 font-semibold transition-colors tabular-nums"
             >
               <PhoneCall className="w-3.5 h-3.5" />
-              <span>24/7 Emergency: {HOSPITAL_INFO.emergencyNumber}</span>
+              <span className="hidden sm:inline">{t.brand.emergencyShort}</span>
+              <span>{data.hospitalInfo.emergencyNumber}</span>
             </button>
+
+            <span className="text-hairline">|</span>
+
+            {/* English / Kannada Language Switcher */}
+            <div
+              className="inline-flex items-center bg-white border border-hairline rounded-md p-0.5"
+              role="group"
+              aria-label="Language switcher"
+            >
+              <Globe className="w-3.5 h-3.5 text-clinical-700 mx-1.5 hidden sm:block" />
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors ${
+                  lang === 'en'
+                    ? 'bg-clinical-700 text-white'
+                    : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('kn')}
+                className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors ${
+                  lang === 'kn'
+                    ? 'bg-clinical-700 text-white'
+                    : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                ಕನ್ನಡ
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -76,23 +113,23 @@ export default function Navbar({
             </div>
             <div className="leading-tight">
               <div className="font-serif text-xl font-semibold tracking-tight text-ink">
-                Aarogya Care
+                {t.brand.name}
               </div>
-              <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-subtle">
-                Multi-Specialty Hospital
+              <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-subtle">
+                {t.brand.sub}
               </div>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1 h-full" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 end={link.end}
                 className={({ isActive }) =>
-                  `h-full inline-flex items-center px-3.5 text-sm font-medium border-b-2 transition-colors ${
+                  `h-full inline-flex items-center px-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                     isActive
                       ? 'border-clinical-700 text-clinical-700 font-semibold'
                       : 'border-transparent text-ink-muted hover:text-ink hover:border-hairline'
@@ -105,14 +142,14 @@ export default function Navbar({
           </nav>
 
           {/* Desktop Right Controls */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2.5">
             <button
               type="button"
               onClick={onOpenAppointments}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-ink border border-hairline hover:bg-sand transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-ink border border-hairline hover:bg-sand transition-colors whitespace-nowrap"
             >
               <ClipboardList className="w-4 h-4 text-clinical-700" />
-              <span>My Visits</span>
+              <span>{t.nav.myVisits}</span>
               {appointmentCount > 0 && (
                 <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-semibold bg-clinical-700 text-white rounded-full tabular-nums">
                   {appointmentCount}
@@ -123,9 +160,9 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => onOpenBooking()}
-              className="px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
+              className="px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors whitespace-nowrap"
             >
-              Book Appointment
+              {t.nav.bookAppointment}
             </button>
           </div>
 
@@ -135,7 +172,7 @@ export default function Navbar({
               type="button"
               onClick={onOpenAppointments}
               className="relative p-2 rounded-lg text-ink border border-hairline hover:bg-sand transition-colors"
-              aria-label="View My Appointments"
+              aria-label={t.nav.myVisits}
             >
               <ClipboardList className="w-5 h-5" />
               {appointmentCount > 0 && (
@@ -161,7 +198,7 @@ export default function Navbar({
       {mobileOpen && (
         <div className="lg:hidden bg-white border-t border-hairline animate-fade-in">
           <div className="px-4 py-4 space-y-1">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
@@ -187,7 +224,7 @@ export default function Navbar({
                 }}
                 className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
               >
-                Book Appointment
+                {t.nav.bookAppointment}
               </button>
               <button
                 type="button"
@@ -197,7 +234,7 @@ export default function Navbar({
                 }}
                 className="w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-red-700 bg-red-50 border border-red-200"
               >
-                24/7 Emergency Helpline: {HOSPITAL_INFO.emergencyNumber}
+                {t.nav.emergencyHelpline} {data.hospitalInfo.emergencyNumber}
               </button>
             </div>
           </div>

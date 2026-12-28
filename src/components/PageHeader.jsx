@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function PageHeader({ breadcrumb, title, subtitle }) {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-sand border-b border-hairline py-10 sm:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -11,7 +14,7 @@ export default function PageHeader({ breadcrumb, title, subtitle }) {
           className="flex items-center gap-1.5 text-xs font-medium text-ink-subtle mb-3"
         >
           <Link to="/" className="hover:text-clinical-700 transition-colors">
-            Home
+            {t.nav.home}
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-ink font-medium">{breadcrumb}</span>

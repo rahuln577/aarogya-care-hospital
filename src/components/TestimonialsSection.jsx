@@ -1,30 +1,31 @@
 import React, { useState } from 'react';
 import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
-import { TESTIMONIALS } from '../data/hospitalData';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const featured = TESTIMONIALS[activeIndex];
+  const { t, data } = useLanguage();
+  const testimonials = data.testimonials;
+  const featured = testimonials[activeIndex] || testimonials[0];
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1));
+    setActiveIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev === TESTIMONIALS.length - 1 ? 0 : prev + 1));
+    setActiveIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
   };
 
   return (
     <section className="py-16 sm:py-20 bg-white border-t border-hairline">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clinical-700">
-              Patient Stories
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-clinical-700">
+              {t.testimonials.eyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight mt-1.5">
-              In the words of our patients
+              {t.testimonials.title}
             </h2>
           </div>
 
@@ -48,9 +49,7 @@ export default function TestimonialsSection() {
           </div>
         </div>
 
-        {/* Editorial Featured Quote + Selector List */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Featured Editorial Pull-Quote */}
           <div className="lg:col-span-7 bg-porcelain border border-hairline rounded-xl p-7 sm:p-10">
             <div className="flex items-center justify-between gap-3 mb-5">
               <span className="text-xs font-semibold uppercase tracking-wider text-clinical-700">
@@ -82,7 +81,7 @@ export default function TestimonialsSection() {
                   {featured.patientName}
                 </div>
                 <div className="text-xs text-ink-subtle">
-                  {featured.city} • Treated by{' '}
+                  {featured.city} • {t.testimonials.treatedBy}{' '}
                   <span className="text-clinical-700 font-medium">
                     {featured.doctor}
                   </span>
@@ -91,9 +90,8 @@ export default function TestimonialsSection() {
             </div>
           </div>
 
-          {/* Right List of All Stories */}
           <div className="lg:col-span-5 divide-y divide-hairline border-y border-hairline">
-            {TESTIMONIALS.map((item, idx) => {
+            {testimonials.map((item, idx) => {
               const active = idx === activeIndex;
               return (
                 <button

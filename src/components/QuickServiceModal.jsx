@@ -1,19 +1,10 @@
 import React, { useEffect } from 'react';
-import {
-  X,
-  PhoneCall,
-  MapPin,
-  Clock,
-  Check,
-  Home,
-} from 'lucide-react';
-import {
-  HOSPITAL_INFO,
-  HEALTH_PACKAGES,
-  LAB_TESTS,
-} from '../data/hospitalData';
+import { X, PhoneCall, MapPin, Clock, Check, Home } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function QuickServiceModal({ mode, onClose, onActionToast }) {
+  const { t, data } = useLanguage();
+
   useEffect(() => {
     if (!mode) return;
     const onKeyDown = (e) => {
@@ -45,10 +36,10 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
             <div className="bg-red-700 text-white px-6 py-4 flex items-center justify-between">
               <div>
                 <h2 className="font-serif text-xl font-semibold">
-                  24/7 Emergency &amp; Trauma Care
+                  {t.quickModal.emergencyTitle}
                 </h2>
                 <p className="text-xs text-red-100 mt-0.5">
-                  Rapid ACLS Ambulance Dispatch • Bengaluru
+                  {t.quickModal.emergencySub}
                 </p>
               </div>
               <button
@@ -65,28 +56,27 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
               <div className="rounded-xl bg-red-50 border border-red-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-red-700">
-                    Emergency Toll-Free Helpline
+                    {t.quickModal.tollFree}
                   </div>
                   <div className="font-serif text-3xl font-bold text-red-700 mt-0.5 tabular-nums">
-                    {HOSPITAL_INFO.emergencyNumber}
+                    {data.hospitalInfo.emergencyNumber}
                   </div>
                   <div className="text-xs text-ink-muted mt-1">
-                    Average ambulance dispatch under 10 minutes across East &amp; South
-                    Bengaluru.
+                    {t.quickModal.ambulanceDesc}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() =>
                     onActionToast(
-                      'Emergency Desk Connected',
-                      `Demo: Dialing 24/7 Emergency Helpline ${HOSPITAL_INFO.emergencyNumber}.`
+                      t.toasts.emergencyConnected,
+                      t.toasts.emergencyDemoMsg
                     )
                   }
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold text-sm transition-colors shrink-0"
                 >
                   <PhoneCall className="w-4 h-4" />
-                  <span>Call 1066 Now</span>
+                  <span>{t.quickModal.callNow}</span>
                 </button>
               </div>
 
@@ -94,19 +84,19 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
                 <div className="p-4 rounded-lg bg-porcelain border border-hairline">
                   <div className="font-semibold text-ink flex items-center gap-2">
                     <Clock className="w-4 h-4 text-clinical-700" />
-                    Code Stroke &amp; Cardiac Ready
+                    {t.quickModal.codeStroke}
                   </div>
                   <p className="text-xs text-ink-muted mt-1">
-                    Dedicated Cath Lab &amp; Neuro-ICU teams on standby 24 hours a day.
+                    {t.quickModal.codeStrokeDesc}
                   </p>
                 </div>
                 <div className="p-4 rounded-lg bg-porcelain border border-hairline">
                   <div className="font-semibold text-ink flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-clinical-700" />
-                    Emergency Entrance
+                    {t.quickModal.entrance}
                   </div>
                   <p className="text-xs text-ink-muted mt-1">
-                    Gate 1 (Trauma Bay), {HOSPITAL_INFO.address}
+                    {t.quickModal.gatePrefix} {data.hospitalInfo.address}
                   </p>
                 </div>
               </div>
@@ -119,10 +109,10 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
             <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-hairline flex items-center justify-between">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-ink">
-                  NABL Diagnostics &amp; Lab Tests
+                  {t.quickModal.labTitle}
                 </h2>
                 <p className="text-xs text-ink-subtle mt-0.5">
-                  Home sample collection available from 6:30 AM across Bengaluru
+                  {t.quickModal.labSub}
                 </p>
               </div>
               <button
@@ -136,7 +126,7 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
             </div>
 
             <div className="p-6 divide-y divide-hairline">
-              {LAB_TESTS.map((test) => (
+              {data.labTests.map((test) => (
                 <div
                   key={test.id}
                   className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -146,11 +136,13 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
                       {test.name}
                     </div>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-ink-subtle mt-1">
-                      <span>Report: {test.tat}</span>
+                      <span>
+                        {t.quickModal.reportPrefix} {test.tat}
+                      </span>
                       {test.homeCollection && (
                         <span className="inline-flex items-center gap-1 text-clinical-700 font-medium">
                           <Home className="w-3.5 h-3.5" />
-                          Home Collection
+                          {t.quickModal.homeCollection}
                         </span>
                       )}
                     </div>
@@ -163,14 +155,16 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
                       type="button"
                       onClick={() => {
                         onActionToast(
-                          'Lab Test Requested',
-                          `${test.name} (${test.price}) requested! Our phlebotomy desk will confirm your pickup slot.`
+                          t.toasts.labRequested,
+                          t.toasts.labRequestedMsg
+                            .replace('{name}', test.name)
+                            .replace('{price}', test.price)
                         );
                         onClose();
                       }}
                       className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
                     >
-                      Book Test
+                      {t.quickModal.bookTest}
                     </button>
                   </div>
                 </div>
@@ -184,10 +178,10 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
             <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-hairline flex items-center justify-between">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-ink">
-                  Preventive Health Packages
+                  {t.quickModal.pkgTitle}
                 </h2>
                 <p className="text-xs text-ink-subtle mt-0.5">
-                  Comprehensive screenings with same-day physician review
+                  {t.quickModal.pkgSub}
                 </p>
               </div>
               <button
@@ -201,7 +195,7 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
             </div>
 
             <div className="p-6 space-y-4">
-              {HEALTH_PACKAGES.map((pkg) => (
+              {data.healthPackages.map((pkg) => (
                 <div
                   key={pkg.id}
                   className="rounded-xl border border-hairline p-5 bg-porcelain"
@@ -242,14 +236,16 @@ export default function QuickServiceModal({ mode, onClose, onActionToast }) {
                       type="button"
                       onClick={() => {
                         onActionToast(
-                          'Health Package Reserved',
-                          `${pkg.name} (${pkg.price}) reserved! Our wellness coordinator will confirm your fasting slot.`
+                          t.toasts.pkgReserved,
+                          t.toasts.pkgReservedMsg
+                            .replace('{name}', pkg.name)
+                            .replace('{price}', pkg.price)
                         );
                         onClose();
                       }}
                       className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
                     >
-                      Book Package
+                      {t.quickModal.bookPackage}
                     </button>
                   </div>
                 </div>

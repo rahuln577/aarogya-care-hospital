@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import BookingForm from './BookingForm';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function BookingModal({
   isOpen,
@@ -10,6 +11,8 @@ export default function BookingModal({
   onAppointmentCreated,
   onViewAppointments,
 }) {
+  const { t } = useLanguage();
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
@@ -43,10 +46,10 @@ export default function BookingModal({
               id="booking-modal-title"
               className="font-serif text-xl font-semibold text-ink"
             >
-              Book a Consultation
+              {t.booking.modalTitle}
             </h2>
             <p className="text-xs text-ink-subtle mt-0.5">
-              Aarogya Care Multi-Specialty Hospital • Bengaluru
+              {t.booking.modalSub}
             </p>
           </div>
           <button

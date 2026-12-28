@@ -5,7 +5,7 @@ import Hero from '../components/Hero';
 import QuickActionBar from '../components/QuickActionBar';
 import AchievementsSection from '../components/AchievementsSection';
 import TestimonialsSection from '../components/TestimonialsSection';
-import { SPECIALTIES, DOCTORS } from '../data/hospitalData';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function HomePage({
   onOpenBooking,
@@ -15,7 +15,8 @@ export default function HomePage({
   onOpenPackagesModal,
 }) {
   const navigate = useNavigate();
-  const featuredDoctors = DOCTORS.slice(0, 4);
+  const { t, data } = useLanguage();
+  const featuredDoctors = data.doctors.slice(0, 4);
 
   return (
     <div className="animate-fade-in">
@@ -30,29 +31,29 @@ export default function HomePage({
 
       <AchievementsSection />
 
-      {/* Centers of Excellence — Clean Architectural Grid */}
+      {/* Centers of Excellence */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clinical-700">
-                Centers of Excellence
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-clinical-700">
+                {t.home.specEyebrow}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight mt-1.5">
-                Specialized institutes built around complex care
+                {t.home.specTitle}
               </h2>
             </div>
             <Link
               to="/specialties"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-clinical-700 hover:text-clinical-800 shrink-0"
             >
-              <span>All specialties</span>
+              <span>{t.home.allSpecialties}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-hairline border border-hairline rounded-xl overflow-hidden">
-            {SPECIALTIES.map((spec) => (
+            {data.specialties.map((spec) => (
               <Link
                 key={spec.id}
                 to={`/specialties?dept=${spec.id}`}
@@ -74,7 +75,9 @@ export default function HomePage({
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-hairline/70 flex items-center justify-between text-xs font-semibold text-ink">
-                  <span>Lead: {spec.leadDoctorName}</span>
+                  <span>
+                    {t.home.leadPrefix} {spec.leadDoctorName}
+                  </span>
                   <ArrowRight className="w-4 h-4 text-clinical-700 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
@@ -88,18 +91,20 @@ export default function HomePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clinical-700">
-                Medical Leadership
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-clinical-700">
+                {t.home.docEyebrow}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight mt-1.5">
-                Consult our senior specialists
+                {t.home.docTitle}
               </h2>
             </div>
             <Link
               to="/doctors"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-clinical-700 hover:text-clinical-800 shrink-0"
             >
-              <span>Browse all {DOCTORS.length} specialists</span>
+              <span>
+                {t.home.browseAllDoctors.replace('{count}', data.doctors.length)}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -139,11 +144,15 @@ export default function HomePage({
                   <div className="mt-4 space-y-1.5 text-xs text-ink-muted">
                     <div className="flex items-center gap-1.5">
                       <BriefcaseMedical className="w-3.5 h-3.5 text-ink-subtle" />
-                      <span>{doc.experience} years experience</span>
+                      <span>
+                        {doc.experience} {t.home.yearsExp}
+                      </span>
                     </div>
                     <div className="flex items-center gap-1.5 text-clinical-700 font-medium">
                       <Clock className="w-3.5 h-3.5" />
-                      <span>Next: {doc.nextAvailable}</span>
+                      <span>
+                        {t.home.nextPrefix} {doc.nextAvailable}
+                      </span>
                     </div>
                   </div>
 
@@ -156,7 +165,7 @@ export default function HomePage({
                       onClick={() => onBookDoctor(doc)}
                       className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
                     >
-                      Book Consultation
+                      {t.home.bookConsult}
                     </button>
                   </div>
                 </div>
@@ -173,11 +182,10 @@ export default function HomePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-ink">
-              Need an appointment or second opinion?
+              {t.home.ctaTitle}
             </h2>
             <p className="text-sm sm:text-base text-ink-muted mt-1.5">
-              Schedule an in-person consultation at our Bellandur campus or speak
-              with a senior consultant over HD video.
+              {t.home.ctaSub}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -185,13 +193,13 @@ export default function HomePage({
               to="/appointments"
               className="px-6 py-3 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
             >
-              Schedule a Visit
+              {t.home.scheduleVisit}
             </Link>
             <Link
               to="/about"
               className="px-5 py-3 rounded-lg text-sm font-semibold text-ink bg-white border border-hairline hover:border-ink/40 transition-colors"
             >
-              Our Infrastructure
+              {t.home.ourInfrastructure}
             </Link>
           </div>
         </div>

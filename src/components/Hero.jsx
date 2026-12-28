@@ -1,18 +1,13 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, ArrowRight, ShieldCheck } from 'lucide-react';
-import { HERO_IMAGE, HOSPITAL_INFO } from '../data/hospitalData';
-
-const QUICK_SEARCHES = [
-  { label: 'Cardiology', to: '/specialties?dept=cardiology' },
-  { label: 'Knee Replacement', to: '/specialties?dept=orthopedics' },
-  { label: 'Stroke & Neurology', to: '/specialties?dept=neurology' },
-  { label: 'Pediatrics & NICU', to: '/specialties?dept=pediatrics' },
-];
+import { HERO_IMAGE } from '../data/hospitalData';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Hero({ onOpenBooking }) {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -30,22 +25,20 @@ export default function Hero({ onOpenBooking }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-clinical-700">
-              <ShieldCheck className="w-4 h-4" />
-              <span>NABH &amp; JCI Accredited • Bengaluru</span>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-clinical-700">
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <span>{t.hero.eyebrow}</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold text-ink tracking-tight leading-[1.12]">
-              Advanced medicine, delivered with calm and human clarity.
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold text-ink tracking-tight leading-[1.16]">
+              {t.hero.headline}
             </h1>
 
             <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
-              {HOSPITAL_INFO.fullName} brings together 250+ senior specialists,
-              surgical robotics, and 24/7 critical care under one roof in
-              Bellandur, Bengaluru.
+              {t.hero.subtext}
             </p>
 
-            {/* Mayo-style Intent-Driven Search Bar */}
+            {/* Intent-Driven Search Bar */}
             <form
               onSubmit={handleSearch}
               className="bg-white border border-hairline rounded-xl p-1.5 shadow-card focus-within:border-clinical-700 focus-within:ring-2 focus-within:ring-clinical-700/15 transition-all"
@@ -56,25 +49,27 @@ export default function Hero({ onOpenBooking }) {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search doctors, specialties, or treatments..."
+                  placeholder={t.hero.searchPlaceholder}
                   className="w-full py-2.5 text-sm text-ink placeholder:text-ink-subtle bg-transparent focus:outline-none"
-                  aria-label="Search doctors, specialties, or treatments"
+                  aria-label={t.hero.searchPlaceholder}
                 />
                 <button
                   type="submit"
                   className="px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors shrink-0"
                 >
-                  Search
+                  {t.hero.searchBtn}
                 </button>
               </div>
             </form>
 
             {/* Quick Care Links */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-subtle">
-              <span className="font-medium text-ink-muted">Common searches:</span>
-              {QUICK_SEARCHES.map((item) => (
+              <span className="font-medium text-ink-muted">
+                {t.hero.commonSearches}
+              </span>
+              {t.hero.quickSearches.map((item) => (
                 <Link
-                  key={item.label}
+                  key={item.to}
                   to={item.to}
                   className="underline decoration-hairline underline-offset-4 hover:text-clinical-700 hover:decoration-clinical-700 transition-colors"
                 >
@@ -90,13 +85,13 @@ export default function Hero({ onOpenBooking }) {
                 onClick={() => onOpenBooking()}
                 className="px-6 py-3 rounded-lg text-sm font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
               >
-                Book an Appointment
+                {t.hero.bookBtn}
               </button>
               <Link
                 to="/specialties"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-ink bg-white border border-hairline hover:border-ink/40 transition-colors"
               >
-                <span>Explore Specialties</span>
+                <span>{t.hero.exploreBtn}</span>
                 <ArrowRight className="w-4 h-4 text-clinical-700" />
               </Link>
             </div>
@@ -108,19 +103,19 @@ export default function Hero({ onOpenBooking }) {
               <div className="aspect-[4/3] bg-sand overflow-hidden">
                 <img
                   src={HERO_IMAGE}
-                  alt="Daylit clinical corridor at Aarogya Care Multi-Specialty Hospital in Bengaluru"
+                  alt={t.brand.fullName}
                   className="w-full h-full object-cover"
                 />
               </div>
               <figcaption className="px-5 py-3.5 bg-white border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
                 <span>
                   <strong className="text-ink font-semibold">
-                    Bengaluru Main Campus
+                    {t.hero.campusLabel}
                   </strong>{' '}
-                  • 450 Beds • 120 Smart ICU Beds
+                  • {t.hero.campusMeta}
                 </span>
                 <span className="tabular-nums font-semibold text-clinical-700">
-                  4.9 / 5.0 Patient Satisfaction
+                  {t.hero.satisfaction}
                 </span>
               </figcaption>
             </figure>

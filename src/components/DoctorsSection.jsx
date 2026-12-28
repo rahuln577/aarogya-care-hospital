@@ -7,7 +7,8 @@ import {
   Clock,
   X,
 } from 'lucide-react';
-import { DOCTORS, SPECIALTIES } from '../data/hospitalData';
+import { useLanguage } from '../context/LanguageContext';
+import { DOCTORS as EN_DOCTORS } from '../data/hospitalData';
 
 export default function DoctorsSection({
   selectedSpecialty,
@@ -17,17 +18,23 @@ export default function DoctorsSection({
   searchInputRef,
   onBookDoctor,
 }) {
-  const filteredDoctors = DOCTORS.filter((doc) => {
+  const { t, data } = useLanguage();
+  const doctors = data.doctors;
+  const specialties = data.specialties;
+
+  const filteredDoctors = doctors.filter((doc, idx) => {
     const matchesSpecialty =
       selectedSpecialty === 'all' || doc.specialtyId === selectedSpecialty;
     const q = searchQuery.trim().toLowerCase();
+    const enDoc = EN_DOCTORS[idx] || doc;
     const matchesQuery =
       !q ||
       doc.name.toLowerCase().includes(q) ||
       doc.specialty.toLowerCase().includes(q) ||
       doc.role.toLowerCase().includes(q) ||
       doc.qualifications.toLowerCase().includes(q) ||
-      doc.highlights.toLowerCase().includes(q);
+      enDoc.name.toLowerCase().includes(q) ||
+      enDoc.specialty.toLowerCase().includes(q);
     return matchesSpecialty && matchesQuery;
   });
 
@@ -44,7 +51,7 @@ export default function DoctorsSection({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search by doctor name, specialty, or procedure..."
+                placeholder={t.doctors.searchPlaceholder}
                 className="w-full pl-10 pr-9 py-2.5 rounded-lg bg-porcelain border border-hairline text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-white focus:border-clinical-700"
               />
               {searchQuery && (
@@ -60,11 +67,11 @@ export default function DoctorsSection({
             </div>
 
             <div className="text-xs text-ink-subtle tabular-nums">
-              Showing{' '}
+              {t.doctors.showing}{' '}
               <strong className="text-ink font-semibold">
                 {filteredDoctors.length}
               </strong>{' '}
-              of {DOCTORS.length} specialists
+              {t.doctors.of} {doctors.length} {t.doctors.specialistsWord}
             </div>
           </div>
 
@@ -79,10 +86,10 @@ export default function DoctorsSection({
                   : 'bg-white text-ink-muted border-hairline hover:border-ink/40 hover:text-ink'
               }`}
             >
-              All Specialties ({DOCTORS.length})
+              {t.doctors.allSpecialties} ({doctors.length})
             </button>
-            {SPECIALTIES.map((spec) => {
-              const count = DOCTORS.filter((d) => d.specialtyId === spec.id).length;
+            {specialties.map((spec) => {
+              const count = doctors.filter((d) => d.specialtyId === spec.id).length;
               const active = selectedSpecialty === spec.id;
               return (
                 <button
@@ -106,10 +113,10 @@ export default function DoctorsSection({
         {filteredDoctors.length === 0 ? (
           <div className="bg-white rounded-xl border border-hairline p-12 text-center">
             <p className="font-serif text-xl font-semibold text-ink">
-              No specialists matched your search
+              {t.doctors.noMatchTitle}
             </p>
             <p className="text-sm text-ink-muted mt-1.5">
-              Try clearing your search term or viewing all specialties.
+              {t.doctors.noMatchSub}
             </p>
             <button
               type="button"
@@ -119,7 +126,7 @@ export default function DoctorsSection({
               }}
               className="mt-4 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
             >
-              Reset Filters
+              {t.doctors.resetFilters}
             </button>
           </div>
         ) : (
@@ -164,7 +171,10 @@ export default function DoctorsSection({
                   <div className="mt-4 space-y-1.5 text-xs text-ink-muted">
                     <div className="flex items-center gap-2">
                       <BriefcaseMedical className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
-                      <span>{doc.experience}+ years experience</span>
+                      <span>
+                        {doc.experience}
+                        {t.doctors.yearsExpPlus}
+                      </span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Languages className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
@@ -172,13 +182,17 @@ export default function DoctorsSection({
                     </div>
                     <div className="flex items-center gap-2 text-clinical-700 font-medium">
                       <Clock className="w-3.5 h-3.5 shrink-0" />
-                      <span>Next: {doc.nextAvailable}</span>
+                      <span>
+                        {t.home.nextPrefix} {doc.nextAvailable}
+                      </span>
                     </div>
                   </div>
 
                   <div className="mt-auto pt-4 mt-4 border-t border-hairline flex items-center justify-between gap-2">
                     <div>
-                      <div className="text-[11px] text-ink-subtle">OPD Fee</div>
+                      <div className="text-[11px] text-ink-subtle">
+                        {t.doctors.opdFee}
+                      </div>
                       <div className="text-sm font-semibold text-ink tabular-nums">
                         ₹{doc.fee}
                       </div>
@@ -188,7 +202,7 @@ export default function DoctorsSection({
                       onClick={() => onBookDoctor(doc)}
                       className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-clinical-700 hover:bg-clinical-800 transition-colors"
                     >
-                      Book Consultation
+                      {t.doctors.bookConsult}
                     </button>
                   </div>
                 </div>

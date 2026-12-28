@@ -1,13 +1,8 @@
 import React from 'react';
-import {
-  Calendar,
-  Clock,
-  Building2,
-  Video,
-  Trash2,
-} from 'lucide-react';
+import { Calendar, Clock, Building2, Video, Trash2 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import BookingSection from '../components/BookingSection';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function AppointmentsPage({
   appointments,
@@ -15,12 +10,14 @@ export default function AppointmentsPage({
   onCancelAppointment,
   onViewAppointments,
 }) {
+  const { t } = useLanguage();
+
   return (
     <div className="animate-fade-in">
       <PageHeader
-        breadcrumb="Appointments"
-        title="Book & Manage Appointments"
-        subtitle="Reserve an in-person OPD slot at our Bellandur campus or an online video consultation with instant confirmation."
+        breadcrumb={t.nav.appointments}
+        title={t.booking.pageTitle}
+        subtitle={t.booking.pageSubtitle}
       />
 
       <BookingSection
@@ -29,22 +26,20 @@ export default function AppointmentsPage({
         appointmentCount={appointments.length}
       />
 
-      {/* Saved Appointments Ledger */}
       <section className="py-12 sm:py-16 bg-white border-t border-hairline">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <h2 className="font-serif text-2xl font-semibold text-ink">
-              Your Upcoming Visits ({appointments.length})
+              {t.booking.upcomingTitle} ({appointments.length})
             </h2>
             <p className="text-xs sm:text-sm text-ink-subtle mt-1">
-              Confirmed bookings are stored locally in your browser for this demo.
+              {t.booking.upcomingSub}
             </p>
           </div>
 
           {appointments.length === 0 ? (
             <div className="bg-porcelain rounded-xl border border-hairline p-8 text-center text-sm text-ink-muted">
-              No appointments booked yet. Complete the form above to schedule your
-              visit.
+              {t.booking.noUpcoming}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -59,7 +54,7 @@ export default function AppointmentsPage({
                         {apt.id}
                       </span>
                       <span className="text-[11px] font-semibold text-clinical-700 bg-clinical-50 border border-clinical-200 px-2 py-0.5 rounded">
-                        {apt.status}
+                        {t.booking.statusConfirmed}
                       </span>
                     </div>
                     <button
@@ -68,7 +63,7 @@ export default function AppointmentsPage({
                       className="inline-flex items-center gap-1 text-xs font-medium text-red-700 hover:underline"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                      <span>Cancel</span>
+                      <span>{t.booking.cancel}</span>
                     </button>
                   </div>
 
@@ -90,7 +85,8 @@ export default function AppointmentsPage({
                       <span className="font-medium text-ink">{apt.timeSlot}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      {apt.consultType === 'Video Consultation' ? (
+                      {apt.consultMode === 'video' ||
+                      apt.consultType === 'Video Consultation' ? (
                         <Video className="w-3.5 h-3.5 text-ink-subtle" />
                       ) : (
                         <Building2 className="w-3.5 h-3.5 text-ink-subtle" />
