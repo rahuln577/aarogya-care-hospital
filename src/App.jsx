@@ -1,19 +1,28 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import {
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+  useSearchParams,
+} from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import BookingModal from './components/BookingModal';
 import AppointmentsModal from './components/AppointmentsModal';
 import QuickServiceModal from './components/QuickServiceModal';
 import ToastContainer from './components/Toast';
+import ThemeSwitcher from './components/ThemeSwitcher';
 import HomePage from './pages/HomePage';
 import SpecialtiesPage from './pages/SpecialtiesPage';
 import DoctorsPage from './pages/DoctorsPage';
 import AppointmentsPage from './pages/AppointmentsPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import { VALID_THEME_IDS } from './data/themes';
 
 const STORAGE_KEY = 'aarogya_care_appointments_v1';
+const THEME_STORAGE_KEY = 'aarogya_care_theme_v1';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -24,6 +33,47 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Theme state synced with ?theme= query param and localStorage
+  const [activeTheme, setActiveTheme] = useState(() => {
+    const paramTheme = new URLSearchParams(window.location.search).get('theme');
+    if (paramTheme && VALID_THEME_IDS.includes(paramTheme)) {
+      return paramTheme;
+    }
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved && VALID_THEME_IDS.includes(saved)) return saved;
+    } catch {
+      // ignore
+    }
+    return 'editorial';
+  });
+
+  useEffect(() => {
+    const paramTheme = searchParams.get('theme');
+    if (paramTheme && VALID_THEME_IDS.includes(paramTheme) && paramTheme !== activeTheme) {
+      setActiveTheme(paramTheme);
+    }
+  }, [searchParams, activeTheme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', activeTheme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, activeTheme);
+    } catch {
+      // ignore
+    }
+  }, [activeTheme]);
+
+  const handleSelectTheme = (themeId) => {
+    setActiveTheme(themeId);
+    const next = new URLSearchParams(searchParams);
+    next.set('theme', themeId);
+    setSearchParams(next, { replace: true });
+  };
+
+  // Appointments state
   const [appointments, setAppointments] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -101,7 +151,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-porcelain text-ink">
+    <div className="min-h-screen flex flex-col bg-porcelain text-ink transition-colors duration-200">
       <ScrollToTop />
 
       <Navbar
@@ -186,6 +236,14 @@ export default function App() {
         mode={quickServiceMode}
         onClose={() => setQuickServiceMode(null)}
         onActionToast={(title, msg) => addToast(title, msg, 'success')}
+      />
+
+      <ThemeSwitcher
+        activeTheme={activeTheme}
+        onSelectTheme={handleSelectTheme}
+        onCopyLink={(themeName, url) =>
+          addToast('Demo Link Copied', `${themeName}: ${url}`, 'info')
+        }
       />
 
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />

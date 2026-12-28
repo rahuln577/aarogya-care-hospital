@@ -2,24 +2,125 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   Design 1: Editorial Forest (Default — Mayo Clinic / Manipal Calm)
+   Warm Porcelain + Deep Clinical Forest-Teal + Source Serif 4 & Inter
+   ========================================================================== */
+:root,
+[data-theme='editorial'] {
+  --font-heading: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --bg-page: 250 249 246;        /* #FAF9F6 Warm Porcelain */
+  --bg-band: 243 241 236;        /* #F3F1EC Warm Sand */
+  --border-hairline: 229 226 218;/* #E5E2DA */
+  --text-ink: 24 34 47;          /* #18222F */
+  --text-muted: 82 96 109;       /* #52606D */
+  --text-subtle: 107 119 133;    /* #6B7785 */
+  --brand-50: 238 246 246;       /* #EEF6F6 */
+  --brand-100: 214 233 234;      /* #D6E9EA */
+  --brand-200: 176 212 214;      /* #B0D4D6 */
+  --brand-600: 15 99 105;        /* #0F6369 */
+  --brand-700: 11 79 84;         /* #0B4F54 Forest Teal */
+  --brand-800: 8 61 65;          /* #083D41 */
+  --brand-900: 6 45 48;          /* #062D30 */
+  --bg-footer: 17 26 34;         /* #111A22 */
+  --radius-btn: 0.5rem;
+  --radius-card: 0.75rem;
+}
+
+/* ==========================================================================
+   Design 2: Heritage Navy & Brass (Apollo / Mount Sinai Prestige)
+   Crisp Alabaster + Royal Institutional Navy + Playfair Display & Inter
+   ========================================================================== */
+[data-theme='royal'] {
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --bg-page: 249 250 252;        /* #F9FAFC Crisp Alabaster */
+  --bg-band: 239 243 249;        /* #EFF3F9 Soft Ice Slate */
+  --border-hairline: 217 226 238;/* #D9E2EE */
+  --text-ink: 14 31 54;          /* #0E1F36 Deep Navy Ink */
+  --text-muted: 71 85 105;       /* #475569 */
+  --text-subtle: 100 116 139;    /* #64748B */
+  --brand-50: 239 244 251;       /* #EFF4FB */
+  --brand-100: 219 230 246;      /* #DBE6F6 */
+  --brand-200: 185 206 235;      /* #B9CEEB */
+  --brand-600: 26 67 115;        /* #1A4373 */
+  --brand-700: 16 47 84;         /* #102F54 Heritage Navy */
+  --brand-800: 11 34 62;         /* #0B223E */
+  --brand-900: 8 24 44;          /* #08182C */
+  --bg-footer: 10 25 47;         /* #0A192F */
+  --radius-btn: 0.375rem;
+  --radius-card: 0.5rem;
+}
+
+/* ==========================================================================
+   Design 3: Modern Clinical Blue (Cleveland Clinic / SPARSH Clarity)
+   Daylight Slate + Crisp Cobalt Blue + Plus Jakarta Sans & Inter
+   ========================================================================== */
+[data-theme='cobalt'] {
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --bg-page: 247 249 252;        /* #F7F9FC Daylight Cool White */
+  --bg-band: 238 243 249;        /* #EEF3F9 Clinical Mist */
+  --border-hairline: 221 229 239;/* #DDE5EF */
+  --text-ink: 15 23 42;          /* #0F172A */
+  --text-muted: 71 85 105;       /* #475569 */
+  --text-subtle: 100 116 139;    /* #64748B */
+  --brand-50: 239 246 255;       /* #EFF6FF */
+  --brand-100: 219 234 254;      /* #DBEAFE */
+  --brand-200: 191 219 254;      /* #BFDBFE */
+  --brand-600: 37 99 235;        /* #2563EB */
+  --brand-700: 29 78 216;        /* #1D4ED8 Clinical Cobalt */
+  --brand-800: 30 64 175;        /* #1E40AF */
+  --brand-900: 30 58 138;        /* #1E3A8A */
+  --bg-footer: 15 23 42;         /* #0F172A */
+  --radius-btn: 0.5rem;
+  --radius-card: 0.75rem;
+}
+
+/* ==========================================================================
+   Design 4: Botanical Sage & Clay (Human-First Healing Sanctuary)
+   Warm Linen + Botanical Sage Green + Lora & DM Sans
+   ========================================================================== */
+[data-theme='warmth'] {
+  --font-heading: 'Lora', Georgia, serif;
+  --font-body: 'DM Sans', 'Inter', system-ui, sans-serif;
+  --bg-page: 251 248 243;        /* #FBF8F3 Warm Linen */
+  --bg-band: 243 238 229;        /* #F3EEE5 Soft Oatmeal */
+  --border-hairline: 227 219 207;/* #E3DBCF */
+  --text-ink: 35 39 36;          /* #232724 Warm Charcoal */
+  --text-muted: 90 97 92;        /* #5A615C */
+  --text-subtle: 120 125 120;    /* #787D78 */
+  --brand-50: 240 245 242;       /* #F0F5F2 */
+  --brand-100: 218 232 224;      /* #DAE8E0 */
+  --brand-200: 184 210 196;      /* #B8D2C4 */
+  --brand-600: 57 109 92;        /* #396D5C */
+  --brand-700: 45 90 76;         /* #2D5A4C Botanical Sage */
+  --brand-800: 34 71 59;         /* #22473B */
+  --brand-900: 25 53 44;         /* #19352C */
+  --bg-footer: 28 38 34;         /* #1C2622 Deep Forest Charcoal */
+  --radius-btn: 0.75rem;
+  --radius-card: 1rem;
+}
+
 @layer base {
   html {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body);
     scroll-behavior: smooth;
-    color: #18222f;
-    background-color: #faf9f6;
+    color: rgb(var(--text-ink));
+    background-color: rgb(var(--bg-page));
   }
 
   h1,
   h2,
   h3 {
-    font-family: 'Source Serif 4', Georgia, serif;
+    font-family: var(--font-heading);
   }
 }
 
 @layer utilities {
   .font-sans-heading {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body);
   }
   .tabular-nums {
     font-variant-numeric: tabular-nums;
@@ -32,16 +133,12 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f3f1ec;
+  background: rgb(var(--bg-band));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c8c4b9;
+  background: rgb(var(--border-hairline));
   border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #9e998c;
 }
 
 @keyframes fadeIn {
